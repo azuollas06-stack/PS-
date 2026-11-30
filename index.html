@@ -612,7 +612,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
 
 <section class="band packs" id="paketas"><div class="wrap">
   <div class="rv" style="text-align:center"><span class="kick"><span>Wow zona</span></span><h2 class="hd" style="justify-content:center">Atidaryk <span>paketą</span></h2>
-  <p class="lead" style="margin:10px auto 0">Paspausk paketą – kas tau iškris? Retos kortelės švyti auksu, o legendinė trenerio kortelė iškrenta tik retkarčiais. Surink visą komandą!</p></div>
+  <p class="lead" style="margin:10px auto 0">Kas 5 valandas gauni vieną paketą – kas tau iškris? Retos kortelės švyti auksu, o legendinė trenerio kortelė iškrenta tik retkarčiais. Surink visą komandą!</p></div>
   <div class="arena" id="arena">
     <div class="rays"></div>
     <span class="rar" id="rar"></span>
@@ -961,16 +961,16 @@ renderColl();
 let busy=false;
 const tier=p=>p.icon?"icon":p.ovr>=91?"hi":p.ovr>=88?"":"si";
 const label=p=>p.icon?"LEGENDA!":p.ovr>=91?"RETA KORTELĖ!":p.ovr>=88?"AUKSINĖ":"SIDABRINĖ";
-const LIMIT=5;
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
-const left=()=>{if(store.packDay!==today()){store.packDay=today();store.packN=0;save()}return Math.max(0,LIMIT-(store.packN||0))};
-const showLeft=()=>{const n=left();
-  if(n>0){$("left").textContent=`Šiandien liko paketų: ${n} / ${LIMIT}`;pack.disabled=false}
-  else{const m=new Date();m.setHours(24,0,0,0);const t=m-Date.now();const h=Math.floor(t/36e5),mi=Math.floor(t/6e4)%60;
-    $("left").textContent=`Šiandienos paketai baigėsi. Nauji po ${h} val. ${mi} min.`;pack.disabled=true;again.hidden=true}};
-showLeft();setInterval(showLeft,60000);
+const GAP=5*36e5; // 1 paketas kas 5 valandas
+const wait=()=>Math.max(0,(store.packAt||0)+GAP-Date.now());
+const left=()=>wait()>0?0:1;
+const showLeft=()=>{const t=wait();
+  if(t<=0){$("left").textContent="Paketas paruoštas – atidaryk!";pack.disabled=false;if(!busy&&pack.classList.contains("gone")){again.textContent="Atidaryk naują paketą";again.hidden=false}}
+  else{const h=Math.floor(t/36e5),mi=Math.floor(t/6e4)%60,se=Math.floor(t/1e3)%60;
+    $("left").textContent=`Kitas paketas po ${h} val. ${String(mi).padStart(2,"0")} min. ${String(se).padStart(2,"0")} s.`;if(!busy)pack.disabled=true;again.hidden=true}};
+showLeft();setInterval(showLeft,1000);
 const open=()=>{
-  if(busy)return;if(left()<=0){showLeft();return}busy=true;store.packN=(store.packN||0)+1;save();again.hidden=true;arena.classList.remove("won","lo");fut.classList.remove("in");
+  if(busy)return;if(left()<=0){showLeft();return}busy=true;store.packAt=Date.now();save();again.hidden=true;arena.classList.remove("won","lo");fut.classList.remove("in");
   const p=pick();
   fut.innerHTML=`<div class="face fback"><img src="img/crest.webp" alt=""></div><div class="face ff ${tier(p)}"><div class="rt"><b>${p.ovr}</b><span>${POS[p.id]}</span><img src="img/crest.webp" alt=""></div><img class="ph" src="img/${p.id}.webp" alt=""><div class="nm">${esc(p.l)}</div><div class="sx">${p.st.map(s=>`<div><b>${s[1]}</b><small>${esc(s[0])}</small></div>`).join("")}</div></div>`;
   fut.setAttribute("aria-label",`${p.f} ${p.l}, reitingas ${p.ovr}`);
