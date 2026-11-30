@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PSG admin</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1230;--card:#131f4d;--red:#e1192d;--red2:#a80f20;--ink:#f4f6fb;--mut:#aab4d4;--line:#26336a;--gold:#ffcf3f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,b.big{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:900;margin:0;line-height:1.05}
+header{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);border-bottom:3px solid var(--red);background:#070d26}
+header img{width:44px;height:44px}
+header h1{font-size:26px;margin-right:auto}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--red);font:700 17px/1 "Barlow Condensed",sans-serif;cursor:pointer}
+button.ghost{background:var(--card);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{background:#070d26;border:2px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;font-size:17px}
+.login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.login h2{font-size:32px}
+.err{color:#ff8a95;min-height:1.5em;margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card small{color:var(--mut)}
+.card b.big{display:block;font-size:44px}
+.card.gold{border-color:var(--gold);background:linear-gradient(140deg,#3a2a08,var(--card))}
+.card.gold b.big{color:var(--gold)}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.res input{width:72px;text-align:center;font:italic 900 26px "Barlow Condensed",sans-serif}
+.res span{font:italic 900 28px "Barlow Condensed",sans-serif;color:var(--red)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+section h2{font-size:28px;margin-bottom:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1 1 200px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line);font-size:14px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.sc{font:italic 900 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+td a{color:#fff}
+tr.win td{background:rgba(255,207,63,.12)}
+.tag{display:inline-block;background:var(--gold);color:#1a1300;font:700 14px/1 "Barlow Condensed",sans-serif;padding:5px 8px;border-radius:6px}
+td button{min-height:36px;padding:0 10px;font-size:15px;background:transparent;border:1px solid var(--line)}
+.empty{color:var(--mut);padding:18px 4px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:10px;align-items:center}
+.bar .t{height:24px;background:#070d26;border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--red2),var(--red))}
+.bar b{text-align:right}
+.note{color:var(--mut);font-size:14px}
+@media(max-width:600px){thead{display:none}tr{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 4px}td.when{grid-column:1/-1;color:var(--mut);font-size:14px}}
+</style>
+</head>
+<body>
+<header><img src="img/crest.webp" alt=""><h1>PSG admin</h1><button class="ghost" id="out" type="button" hidden>Atsijungti</button></header>
+
+<form class="login" id="login">
+  <h2>Prisijungimas</h2>
+  <label for="pw">Administratoriaus slaptažodis</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <button type="submit">Prisijungti</button>
+  <p class="err" id="lerr" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <div class="cards">
+    <div class="card"><small>Spėjimų</small><b class="big" id="cN">0</b></div>
+    <div class="card gold"><small>Bandelių laimėtojų</small><b class="big" id="cW">–</b></div>
+    <div class="card"><small>MVP balsų</small><b class="big" id="cV">0</b></div>
+    <div class="card"><small>Populiariausias spėjimas</small><b class="big" id="cP">–</b></div>
+  </div>
+
+  <section>
+    <h2>Tikrasis rezultatas</h2>
+    <div class="row res">
+      <input id="ra" type="number" min="0" max="30" inputmode="numeric" aria-label="PSG įvarčiai"><span>:</span><input id="rb" type="number" min="0" max="30" inputmode="numeric" aria-label="Varžovų įvarčiai">
+      <button type="button" id="saveRes">Išsaugoti rezultatą</button>
+      <button type="button" class="ghost" id="clrRes">Išvalyti</button>
+    </div>
+    <p class="note" id="resNote">Įrašius rezultatą, atspėjusieji bus pažymėti, o svetainėje jie pamatys „Atspėjai!“.</p>
+  </section>
+
+  <section>
+    <h2>Visi spėjimai</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Ieškoti pagal Instagram vardą" aria-label="Paieška">
+      <button type="button" class="ghost" id="copyW">Kopijuoti laimėtojus</button>
+      <button type="button" class="ghost" id="csv">Atsisiųsti CSV</button>
+      <button type="button" class="ghost" id="ref">Atnaujinti</button>
+    </div>
+    <table><thead><tr><th>Instagram</th><th>Spėjimas</th><th class="when">Kada</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="empty" id="empty" hidden>Spėjimų dar nėra.</p>
+    <p class="note" id="upd"></p>
+  </section>
+
+  <section>
+    <h2>Rungtynių žaidėjas</h2>
+    <div class="bars" id="mvp"></div>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NAMES={bertasius:"Bertašius",lekavicius:"Lekavičius",ibatulinas:"Ibatulinas",paksas:"Paksas",zabitis:"Zabitis"};
+let KEY="";try{KEY=sessionStorage.getItem("psgKey")||""}catch(e){}
+let data=null;
+
+const api=async(body)=>{
+  const r=await fetch("/api/admin",{method:body?"POST":"GET",headers:{"x-admin-key":KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store"});
+  const j=await r.json().catch(()=>({ok:false}));
+  if(r.status===401)throw new Error("auth");
+  if(!j.ok)throw new Error(j.error||"klaida");
+  return j;
+};
+const fmt=t=>t?new Date(t).toLocaleString("lt-LT",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+const isWin=p=>data.result&&p.a===data.result.a&&p.b===data.result.b;
+
+function render(){
+  const q=$("q").value.trim().toLowerCase().replace(/^@/,"");
+  const list=data.preds.filter(p=>!q||p.ig.includes(q));
+  const wins=data.preds.filter(isWin);
+  $("cN").textContent=data.preds.length;
+  $("cW").textContent=data.result?wins.length:"–";
+  const votes=Object.values(data.mvp).reduce((a,b)=>a+b,0);$("cV").textContent=votes;
+  const freq={};data.preds.forEach(p=>{const k=p.a+":"+p.b;freq[k]=(freq[k]||0)+1});
+  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1])[0];$("cP").textContent=top?top[0].replace(":"," : "):"–";
+  if(data.result){$("ra").value=data.result.a;$("rb").value=data.result.b;$("resNote").textContent=`Išsaugota: PSG ${data.result.a} : ${data.result.b}. Laimėtojų: ${wins.length}.`}
+  const tb=$("rows");tb.innerHTML="";
+  list.forEach(p=>{
+    const tr=document.createElement("tr");if(isWin(p))tr.className="win";
+    const a=document.createElement("a");a.href="https://www.instagram.com/"+encodeURIComponent(p.ig)+"/";a.target="_blank";a.rel="noopener";a.textContent="@"+p.ig;
+    const td1=document.createElement("td");td1.append(a);if(isWin(p)){const t=document.createElement("span");t.className="tag";t.textContent=" Bandelė";t.style.marginLeft="8px";td1.append(t)}
+    const td2=document.createElement("td");td2.className="sc";td2.textContent=`${p.a} : ${p.b}`;
+    const td3=document.createElement("td");td3.className="when";td3.textContent=fmt(p.at);
+    const td4=document.createElement("td");const del=document.createElement("button");del.type="button";del.textContent="Ištrinti";del.setAttribute("aria-label","Ištrinti @"+p.ig);
+    del.addEventListener("click",async()=>{if(del.dataset.c!=="1"){del.dataset.c="1";del.textContent="Tikrai?";return}try{data=await api({action:"delete",ig:p.ig});render()}catch(e){}});
+    td4.append(del);tr.append(td1,td2,td3,td4);tb.append(tr);
+  });
+  $("empty").hidden=list.length>0;
+  const m=$("mvp");m.innerHTML="";
+  Object.keys(NAMES).sort((x,y)=>data.mvp[y]-data.mvp[x]).forEach(k=>{const n=data.mvp[k]||0,pc=votes?Math.round(n*100/votes):0;
+    const d=document.createElement("div");d.className="bar";const l=document.createElement("span");l.textContent=NAMES[k];
+    const t=document.createElement("div");t.className="t";const i=document.createElement("i");i.style.width=pc+"%";t.append(i);
+    const b=document.createElement("b");b.textContent=`${n} (${pc}%)`;d.append(l,t,b);m.append(d)});
+  $("upd").textContent="Atnaujinta "+new Date().toLocaleTimeString("lt-LT");
+}
+
+async function load(){
+  try{data=await api();$("login").hidden=true;$("app").hidden=false;$("out").hidden=false;render()}
+  catch(e){
+    if(e.message==="auth"){KEY="";try{sessionStorage.removeItem("psgKey")}catch(x){}$("login").hidden=false;$("app").hidden=true;$("lerr").textContent=$("pw").value?"Neteisingas slaptažodis.":""}
+    else{$("lerr").textContent=e.message==="no-password"?"Vercel nustatymuose nenustatytas ADMIN_PASSWORD.":e.message==="no-store"?"Neprijungta duomenų saugykla (Upstash Redis).":"Nepavyko įkelti: "+e.message}
+  }
+}
+$("login").addEventListener("submit",e=>{e.preventDefault();KEY=$("pw").value;try{sessionStorage.setItem("psgKey",KEY)}catch(x){}load()});
+$("out").addEventListener("click",()=>{KEY="";try{sessionStorage.removeItem("psgKey")}catch(x){}location.reload()});
+$("q").addEventListener("input",()=>data&&render());
+$("ref").addEventListener("click",load);
+$("saveRes").addEventListener("click",async()=>{const a=parseInt($("ra").value,10),b=parseInt($("rb").value,10);if(!(a>=0&&b>=0)){$("resNote").textContent="Įrašyk abu skaičius.";return}try{data=await api({action:"result",a,b});render()}catch(e){$("resNote").textContent="Nepavyko išsaugoti."}});
+$("clrRes").addEventListener("click",async()=>{try{data=await api({action:"clearResult"});$("ra").value="";$("rb").value="";$("resNote").textContent="Rezultatas išvalytas.";render()}catch(e){}});
+$("copyW").addEventListener("click",async e=>{const w=data.preds.filter(isWin).map(p=>"@"+p.ig);const t=!data.result?"Rezultatas dar neįrašytas":w.length?"Bandelę laimėjo: "+w.join(", "):"Niekas neatspėjo";try{await navigator.clipboard.writeText(t);e.currentTarget.textContent="Nukopijuota ✓"}catch(x){$("resNote").textContent=t}});
+$("csv").addEventListener("click",()=>{const rows=[["Instagram","PSG","Varzovai","Laikas","Bandele"]].concat(data.preds.map(p=>["@"+p.ig,p.a,p.b,fmt(p.at),isWin(p)?"TAIP":""]));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="psg-spejimai.csv";a.click()});
+if(KEY)load();
+setInterval(()=>{if(KEY&&!document.hidden)load()},20000);
+}
+</script>
+</body>
+</html>

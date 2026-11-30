@@ -703,7 +703,7 @@ const sc=store.score||{a:0,b:0};
 const showSc=()=>{$("sa").textContent=sc.a;$("sb").textContent=sc.b};showSc();
 document.querySelectorAll(".step button").forEach(b=>b.addEventListener("click",()=>{sc[b.dataset.t]=Math.max(0,Math.min(20,sc[b.dataset.t]+ +b.dataset.v));showSc()}));
 /* ===== spėjimai: Google Sheets + duomenų bazė + Instagram DM ===== */
-const SHEET_URL=""; // Google Apps Script web app adresas (…/exec)
+let API_ON=false; // įsijungia, kai svetainė veikia Vercel su /api
 const CLUB_IG=""; // klubo Instagram vardas be @, pvz. "psg_palanga" – tada mygtukas atidarys žinutę tiesiai klubui
 if(CLUB_IG){$("dmLink").href="https://ig.me/m/"+encodeURIComponent(CLUB_IG);$("igFoot").href="https://www.instagram.com/"+encodeURIComponent(CLUB_IG)+"/"}
 const igIn=$("ig");if(store.ig)igIn.value=store.ig;
@@ -716,13 +716,13 @@ const showDm=t=>{$("dmText").textContent=t;$("dm").hidden=false};
 $("copyDm").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("dmText").textContent);e.currentTarget.textContent="Nukopijuota ✓"}catch(err){e.currentTarget.textContent="Pažymėk tekstą ir nukopijuok"}});
 const locked=()=>Date.now()>=KICK;
 const sheetPost=async body=>{
-  try{const r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify(body)});const j=await r.json();return !!j.ok}
-  catch(e){try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(body)});return true}catch(e2){return false}}
+  try{const r=await fetch(body.type==="mvp"?"/api/vote":"/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();return !!j.ok}
+  catch(e){return false}
 };
 let tallyData=null;
 const loadSheet=async()=>{
-  if(!SHEET_URL)return;
-  try{const r=await fetch(SHEET_URL+"?t="+Date.now());const j=await r.json();
+  if(location.protocol==="file:")return;
+  try{const r=await fetch("/api/state",{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(!j.ok)return;API_ON=true;
     if(j.result&&Number.isInteger(j.result.a)&&Number.isInteger(j.result.b)){result={a:j.result.a,b:j.result.b};renderRes()}
     if(j.mvp&&typeof j.mvp==="object"){tallyData=j.mvp;renderTally()}
   }catch(e){}
@@ -737,7 +737,7 @@ $("saveScore").addEventListener("click",async e=>{
   store.score={a:sc.a,b:sc.b};store.ig=ig;store.sent="";save();
   const text=`PSG spėjimas: @${ig} – Paris Sen Žermanai ${sc.a} : ${sc.b} varžovai`;
   let ok=false;
-  if(SHEET_URL){
+  if(API_ON){
     btn.disabled=true;btn.textContent="Siunčiama…";
     ok=await sheetPost({type:"pred",ig,a:sc.a,b:sc.b});
     btn.disabled=false;btn.textContent="Pateikti spėjimą";
@@ -807,7 +807,7 @@ mv.innerHTML=cand.map(p=>`<button type="button" data-id="${p.id}" aria-pressed="
 const mvMsg=()=>{const p=P.find(x=>x.id===store.mvp);$("mvpMsg").textContent=p?`Tavo balsas: ${p.f} ${p.l}`:""};mvMsg();
 if(!store.vid){store.vid=Math.random().toString(36).slice(2)+Date.now().toString(36);save()}
 const renderTally=()=>{
-  const t=$("tally");if(!tallyData){t.innerHTML="";$("tnote").textContent=SHEET_URL?"":"Balsai skaičiuojami šioje naršyklėje.";return}
+  const t=$("tally");if(!tallyData){t.innerHTML="";$("tnote").textContent=API_ON?"":"Bendri balsų rezultatai matysis netrukus.";return}
   const total=cand.reduce((n,p)=>n+(+tallyData[p.id]||0),0);
   t.innerHTML=cand.map(p=>{const n=+tallyData[p.id]||0,pc=total?Math.round(n*100/total):0;
     return `<div class="t${store.mvp===p.id?" me":""}"><span class="f"><img src="img/${p.id}.webp" alt=""></span><div class="tb"><i data-w="${pc}"></i><em>${esc(p.l)}</em></div><b>${pc}%</b></div>`}).join("");
@@ -818,7 +818,7 @@ renderTally();
 mv.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
   const prev=store.mvp;store.mvp=b.dataset.id;save();
   mv.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));mvMsg();boom(...at(b),60);
-  if(SHEET_URL&&prev!==store.mvp){if(tallyData){if(prev&&tallyData[prev])tallyData[prev]--;tallyData[store.mvp]=(+tallyData[store.mvp]||0)+1;renderTally()}
+  if(API_ON&&prev!==store.mvp){if(tallyData){if(prev&&tallyData[prev])tallyData[prev]--;tallyData[store.mvp]=(+tallyData[store.mvp]||0)+1;renderTally()}
     await sheetPost({type:"mvp",vid:store.vid,player:store.mvp});setTimeout(loadSheet,1500)}});
 loadSheet();setInterval(loadSheet,60000);
 
