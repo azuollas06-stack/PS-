@@ -96,7 +96,7 @@ nav .links a:hover{color:#fff;background:var(--card)}
 .stage .p3{right:2%;width:40%;z-index:3;bottom:-2%;animation-delay:1.85s}
 .stage .p1{transform:translateX(-50%)}
 @keyframes rise{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
-.stage .cap{position:absolute;z-index:5;left:50%;top:22%;margin-left:16%;background:var(--gold);color:#1a1300;font:italic 900 18px/1 "Barlow Condensed",sans-serif;padding:7px 10px;border-radius:8px;transform:rotate(8deg);box-shadow:0 6px 16px rgba(0,0,0,.4);animation:rise .8s 2.2s both}
+.stage .cap{position:absolute;z-index:5;left:50%;top:auto;bottom:30%;margin-left:0;background:var(--gold);color:#1a1300;font:italic 900 18px/1 "Barlow Condensed",sans-serif;padding:7px 12px;border-radius:8px;transform:translateX(-50%) rotate(-5deg);box-shadow:0 6px 16px rgba(0,0,0,.4);animation:rise .8s 2.2s both;white-space:nowrap}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.stage{height:min(92vw,440px)}}
 
 /* alert */
@@ -496,7 +496,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
     <img class="p2" src="img/lekavicius.webp" alt="">
     <img class="p3" src="img/paksas.webp" alt="">
     <img class="p1" src="img/bertasius.webp" alt="">
-    <span class="cap">Kapitonas</span>
+    <span class="cap">(C) Kapitonas</span>
   </div>
 </div>
 <svg class="sea" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q60 22 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40V70H0z" fill="#0f1a42" opacity=".6"/><path d="M0 52 Q80 36 160 52 T320 52 T480 52 T640 52 T800 52 T960 52 T1120 52 T1280 52 T1440 52V70H0z" fill="#0a1230"/></svg>
@@ -999,11 +999,15 @@ const YT="oGkvuHw7Fj0";
 const mus=$("music"),mb=$("mbtn"),lab=$("mlabel"),fr=$("mframe");
 const src=()=>"https://www.youtube-nocookie.com/embed/"+YT+"?autoplay=1&playsinline=1&rel=0&modestbranding=1";
 let on=false;
-mb.addEventListener("click",()=>{
-  on=!on;mb.setAttribute("aria-pressed",on);mus.classList.toggle("on",on);
-  if(on){fr.innerHTML="";const f=document.createElement("iframe");f.title="THIZZY52 YouTube grotuvas";f.allow="autoplay; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";f.loading="eager";f.src=src();fr.append(f);mus.classList.remove("min");lab.textContent="Sustabdyk"}
+const setMusic=(v,quiet)=>{
+  on=v;mb.setAttribute("aria-pressed",on);mus.classList.toggle("on",on);
+  if(on){fr.innerHTML="";const f=document.createElement("iframe");f.title="THIZZY52 YouTube grotuvas";f.allow="autoplay; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";f.loading="eager";f.src=src();fr.append(f);mus.classList.toggle("min",!!quiet);lab.textContent="Sustabdyk"}
   else{fr.innerHTML="";mus.classList.add("min");lab.textContent="Paleisk muziką"}
-});
+};
+mb.addEventListener("click",()=>{setMusic(!on);store.musicOff=!on;save()});
+/* naršyklės neleidžia garso be paspaudimo – muzika įsijungia po pirmo paspaudimo bet kur puslapyje */
+const auto=e=>{if(e.target.closest&&e.target.closest("#music"))return;removeEventListener("pointerdown",auto,true);removeEventListener("keydown",auto,true);if(!on&&!store.musicOff)setMusic(true,true)};
+addEventListener("pointerdown",auto,true);addEventListener("keydown",auto,true);
 $("mhide").addEventListener("click",()=>mus.classList.add("min"));
 let y0=0;mb.addEventListener("click",()=>{y0=scrollY});
 addEventListener("scroll",()=>{if(on&&!mus.classList.contains("min")&&Math.abs(scrollY-y0)>350)mus.classList.add("min")},{passive:true});
