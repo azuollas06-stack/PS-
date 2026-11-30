@@ -331,7 +331,7 @@ nav .links a:hover{color:#fff;background:var(--card)}
 .mbtn .eq i:nth-child(2){animation-delay:-.3s}.mbtn .eq i:nth-child(3){animation-delay:-.6s}
 @keyframes eq{0%,100%{height:4px}50%{height:16px}}
 .mpanel{width:min(340px,calc(100vw - 32px));background:#070d26;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.5)}
-.mpanel iframe{display:block;width:100%;height:166px;border:0}
+.mpanel iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}
 .mpanel .mh{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 12px;font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--mut)}
 .mpanel .mh button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:700 14px/1 "Barlow Condensed",sans-serif}
 .music.min .mpanel{position:absolute;left:-9999px;width:340px}
@@ -455,7 +455,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
 <div id="intro" aria-hidden="true"><img src="img/crest.webp" alt=""></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="music min" id="music">
-  <div class="mpanel" id="mpanel"><div class="mh"><span>THIZZY52 · SoundCloud</span><button type="button" id="mhide">Suskleisti</button></div><div id="mframe"></div></div>
+  <div class="mpanel" id="mpanel"><div class="mh"><span>THIZZY52 · YouTube</span><button type="button" id="mhide">Suskleisti</button></div><div id="mframe"></div></div>
   <button class="mbtn" id="mbtn" type="button" aria-pressed="false"><span class="disc" aria-hidden="true"></span><span id="mlabel">Paleisk muziką</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </div>
 
@@ -993,15 +993,15 @@ fut.addEventListener("pointerleave",()=>fut.querySelectorAll(".face.ff").forEach
 {const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("paused",!e.isIntersecting)),{rootMargin:"100px"});
 document.querySelectorAll(".hero,.packs,.ticker,.trofejai,#trofejai").forEach(el=>po.observe(el));}
 
-/* muzika: THIZZY52 per SoundCloud */
+/* muzika: THIZZY52 per YouTube */
 {
-const TRACK="https://soundcloud.com/thizzy52/bricks";
+const YT="oGkvuHw7Fj0";
 const mus=$("music"),mb=$("mbtn"),lab=$("mlabel"),fr=$("mframe");
-const src=()=>"https://w.soundcloud.com/player/?url="+encodeURIComponent(TRACK)+"&color=%23e1192d&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+const src=()=>"https://www.youtube-nocookie.com/embed/"+YT+"?autoplay=1&playsinline=1&rel=0&modestbranding=1";
 let on=false;
 mb.addEventListener("click",()=>{
   on=!on;mb.setAttribute("aria-pressed",on);mus.classList.toggle("on",on);
-  if(on){fr.innerHTML="";const f=document.createElement("iframe");f.title="THIZZY52 SoundCloud grotuvas";f.allow="autoplay; encrypted-media";f.loading="eager";f.src=src();fr.append(f);mus.classList.remove("min");lab.textContent="Sustabdyk"}
+  if(on){fr.innerHTML="";const f=document.createElement("iframe");f.title="THIZZY52 YouTube grotuvas";f.allow="autoplay; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";f.loading="eager";f.src=src();fr.append(f);mus.classList.remove("min");lab.textContent="Sustabdyk"}
   else{fr.innerHTML="";mus.classList.add("min");lab.textContent="Paleisk muziką"}
 });
 $("mhide").addEventListener("click",()=>mus.classList.add("min"));
