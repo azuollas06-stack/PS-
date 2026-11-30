@@ -304,6 +304,39 @@ nav .links a:hover{color:#fff;background:var(--card)}
 .pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
 
+/* ---- greitis telefone ---- */
+.paused *,.paused::before,.paused::after{animation-play-state:paused!important}
+@media (max-width:760px),(hover:none){
+ body::after{display:none}
+ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0a1230}
+ .hero::after,.packs::before,.packs::after{display:none}
+ .beam{width:900px;height:900px;margin-left:-450px;margin-top:-450px;animation-duration:20s}
+ .stage img{filter:none}
+ .hero h1 em{animation:none;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--red)}
+ .match,.lamp,.bun,.tro svg{animation:none}
+ .rays{animation:none}
+ .pl{will-change:auto;transform:none!important}
+ .pl::after{display:none}
+ .post:hover{transform:none}
+ .court::after{display:none}
+}
+/* ---- muzika ---- */
+.music{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.mbtn{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 8px;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(90deg,var(--red2),var(--red));color:#fff;font:italic 900 18px/1 "Barlow Condensed",sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.mbtn .disc{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,#0a1230 4px 9px,#222 10px 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.music.on .disc{animation:spin 2s linear infinite}
+.mbtn .eq{display:none;gap:2px;align-items:flex-end;height:16px}
+.music.on .mbtn .eq{display:flex}
+.mbtn .eq i{width:3px;background:#fff;animation:eq .8s ease-in-out infinite}
+.mbtn .eq i:nth-child(2){animation-delay:-.3s}.mbtn .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.mpanel{width:min(340px,calc(100vw - 32px));background:#070d26;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.mpanel iframe{display:block;width:100%;height:166px;border:0}
+.mpanel .mh{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 12px;font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--mut)}
+.mpanel .mh button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:700 14px/1 "Barlow Condensed",sans-serif}
+.music.min .mpanel{position:absolute;left:-9999px;width:340px}
+.left{text-align:center;color:var(--gold);font:italic 900 20px/1.2 "Barlow Condensed",sans-serif;margin-top:6px}
+.pack:disabled{filter:grayscale(.8) brightness(.6);cursor:not-allowed;animation:none}
 /* ---- paketo atidarymas ---- */
 .packs{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,#1b2c78 0%,#070d26 70%)}
 .packs .wrap{position:relative;z-index:2}
@@ -421,6 +454,10 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
 
 <div id="intro" aria-hidden="true"><img src="img/crest.webp" alt=""></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div class="music min" id="music">
+  <div class="mpanel" id="mpanel"><div class="mh"><span>THIZZY52 · SoundCloud</span><button type="button" id="mhide">Suskleisti</button></div><div id="mframe"></div></div>
+  <button class="mbtn" id="mbtn" type="button" aria-pressed="false"><span class="disc" aria-hidden="true"></span><span id="mlabel">Paleisk muziką</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>
 
 <div id="prog" aria-hidden="true"></div>
 <div class="top">
@@ -583,6 +620,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
     <div class="fut" id="fut" aria-live="polite"></div>
   </div>
   <div class="packbar"><button type="button" id="again" hidden>Atidaryk dar vieną</button></div>
+  <p class="left" id="left" aria-live="polite"></p>
   <div class="coll" id="coll"></div>
   <p class="collt" id="collt"></p>
 </div></section>
@@ -758,13 +796,14 @@ document.querySelectorAll(".rv,#court").forEach(el=>io.observe(el));
 
 /* confetti */
 const cv=$("fx"),cx=cv.getContext("2d");let parts=[],raf=0;
-const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};size();addEventListener("resize",size);
+const LOW=matchMedia("(max-width:760px),(hover:none)").matches;const DPR=Math.min(devicePixelRatio||1,LOW?1.25:2);
+const size=()=>{cv.width=innerWidth*DPR;cv.height=innerHeight*DPR};size();addEventListener("resize",size);
 const COL=["#e1192d","#ffffff","#1c2f86","#ffcf3f"];
-const boom=(x,y,n=140)=>{if(RM)return;const d=devicePixelRatio;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;
+const boom=(x,y,n=140)=>{if(RM)return;if(LOW)n=Math.round(n*.4);const d=DPR;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;
   parts.push({x:x*d,y:y*d,vx:Math.cos(a)*v*d,vy:(Math.sin(a)*v-6)*d,r:(4+Math.random()*5)*d,c:COL[i%4],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:120+Math.random()*60})}
   if(!raf)loop()};
 const loop=()=>{cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0&&p.y<cv.height+50);
-  for(const p of parts){p.vy+=.25*devicePixelRatio;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.life/40);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}
+  for(const p of parts){p.vy+=.25*DPR;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.life/40);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}
   raf=parts.length?requestAnimationFrame(loop):0};
 const at=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 store.cheers=store.cheers||0;
@@ -922,8 +961,16 @@ renderColl();
 let busy=false;
 const tier=p=>p.icon?"icon":p.ovr>=91?"hi":p.ovr>=88?"":"si";
 const label=p=>p.icon?"LEGENDA!":p.ovr>=91?"RETA KORTELĖ!":p.ovr>=88?"AUKSINĖ":"SIDABRINĖ";
+const LIMIT=5;
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const left=()=>{if(store.packDay!==today()){store.packDay=today();store.packN=0;save()}return Math.max(0,LIMIT-(store.packN||0))};
+const showLeft=()=>{const n=left();
+  if(n>0){$("left").textContent=`Šiandien liko paketų: ${n} / ${LIMIT}`;pack.disabled=false}
+  else{const m=new Date();m.setHours(24,0,0,0);const t=m-Date.now();const h=Math.floor(t/36e5),mi=Math.floor(t/6e4)%60;
+    $("left").textContent=`Šiandienos paketai baigėsi. Nauji po ${h} val. ${mi} min.`;pack.disabled=true;again.hidden=true}};
+showLeft();setInterval(showLeft,60000);
 const open=()=>{
-  if(busy)return;busy=true;again.hidden=true;arena.classList.remove("won","lo");fut.classList.remove("in");
+  if(busy)return;if(left()<=0){showLeft();return}busy=true;store.packN=(store.packN||0)+1;save();again.hidden=true;arena.classList.remove("won","lo");fut.classList.remove("in");
   const p=pick();
   fut.innerHTML=`<div class="face fback"><img src="img/crest.webp" alt=""></div><div class="face ff ${tier(p)}"><div class="rt"><b>${p.ovr}</b><span>${POS[p.id]}</span><img src="img/crest.webp" alt=""></div><img class="ph" src="img/${p.id}.webp" alt=""><div class="nm">${esc(p.l)}</div><div class="sx">${p.st.map(s=>`<div><b>${s[1]}</b><small>${esc(s[0])}</small></div>`).join("")}</div></div>`;
   fut.setAttribute("aria-label",`${p.f} ${p.l}, reitingas ${p.ovr}`);
@@ -931,17 +978,38 @@ const open=()=>{
     rar.textContent=label(p);arena.classList.add("won");if(tier(p)==="si")arena.classList.add("lo");
     if(!store.coll.includes(p.id)){store.coll.push(p.id);save();renderColl()}
     const r=arena.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2,p.ovr>=91?260:130);
-    setTimeout(()=>{busy=false;again.hidden=false;again.focus({preventScroll:true})},1300)};
+    setTimeout(()=>{busy=false;showLeft();if(left()>0){again.hidden=false;again.focus({preventScroll:true})}},1300)};
   if(RM){show();return}
   pack.classList.add("shake");
   setTimeout(()=>{const f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");show()},900);
 };
 pack.addEventListener("click",open);
-again.addEventListener("click",()=>{fut.classList.remove("in");arena.classList.remove("won","lo");pack.classList.remove("gone");again.hidden=true;setTimeout(open,350)});
+again.addEventListener("click",()=>{if(left()<=0){showLeft();return}fut.classList.remove("in");arena.classList.remove("won","lo");pack.classList.remove("gone");again.hidden=true;setTimeout(open,350)});
 if(matchMedia("(hover:hover)").matches)fut.addEventListener("pointermove",e=>{const r=fut.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   fut.querySelectorAll(".face.ff").forEach(f=>{f.style.setProperty("--fy",(x-.5)*24+"deg");f.style.setProperty("--fx",(.5-y)*18+"deg");f.style.setProperty("--mx",x*100+"%");f.style.setProperty("--my",y*100+"%")})});
 fut.addEventListener("pointerleave",()=>fut.querySelectorAll(".face.ff").forEach(f=>{f.style.setProperty("--fy","0deg");f.style.setProperty("--fx","0deg")}));
 }
+/* animacijos sustoja, kai nematomos */
+{const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("paused",!e.isIntersecting)),{rootMargin:"100px"});
+document.querySelectorAll(".hero,.packs,.ticker,.trofejai,#trofejai").forEach(el=>po.observe(el));}
+
+/* muzika: THIZZY52 per SoundCloud */
+{
+const TRACK="https://soundcloud.com/thizzy52/bricks";
+const mus=$("music"),mb=$("mbtn"),lab=$("mlabel"),fr=$("mframe");
+const src=()=>"https://w.soundcloud.com/player/?url="+encodeURIComponent(TRACK)+"&color=%23e1192d&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+let on=false;
+mb.addEventListener("click",()=>{
+  on=!on;mb.setAttribute("aria-pressed",on);mus.classList.toggle("on",on);
+  if(on){fr.innerHTML="";const f=document.createElement("iframe");f.title="THIZZY52 SoundCloud grotuvas";f.allow="autoplay; encrypted-media";f.loading="eager";f.src=src();fr.append(f);mus.classList.remove("min");lab.textContent="Sustabdyk"}
+  else{fr.innerHTML="";mus.classList.add("min");lab.textContent="Paleisk muziką"}
+});
+$("mhide").addEventListener("click",()=>mus.classList.add("min"));
+let y0=0;mb.addEventListener("click",()=>{y0=scrollY});
+addEventListener("scroll",()=>{if(on&&!mus.classList.contains("min")&&Math.abs(scrollY-y0)>350)mus.classList.add("min")},{passive:true});
+mb.addEventListener("dblclick",e=>e.preventDefault());
+}
+
 /* meniu + progresas */
 const bg=$("burger"),menu=$("menu");
 bg.addEventListener("click",()=>{const o=bg.getAttribute("aria-expanded")!=="true";bg.setAttribute("aria-expanded",o);menu.classList.toggle("open",o)});
