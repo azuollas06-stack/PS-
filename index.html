@@ -214,6 +214,10 @@ nav .links a:hover{color:#fff;background:var(--card)}
 .asst div{padding-bottom:14px}
 .asst b{font:italic 900 28px/1 "Barlow Condensed",sans-serif;display:block;margin:4px 0 6px}
 .asst p{font-size:15px;margin:0}
+.staff2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.staff2 .asst{flex-direction:column;align-items:flex-start;padding:16px 16px 0}
+.staff2 .asst img{order:2;align-self:center;width:150px;height:170px;margin-top:8px}
+@media(max-width:900px){.staff2{grid-template-columns:1fr}.staff2 .asst{flex-direction:row;align-items:center}.staff2 .asst img{order:0;width:100px;height:120px;align-self:flex-end}}
 @media(max-width:760px){.coach .wrap{grid-template-columns:1fr}.coach .pic{height:340px;order:2}.coach ul{grid-template-columns:1fr}.asst img{width:90px;height:110px}}
 
 /* trophies */
@@ -299,6 +303,64 @@ nav .links a:hover{color:#fff;background:var(--card)}
 .admin tr.w td:last-child{color:var(--gold);font-weight:700}
 .pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
+
+/* ---- paketo atidarymas ---- */
+.packs{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,#1b2c78 0%,#070d26 70%)}
+.packs .wrap{position:relative;z-index:2}
+.packs::before,.packs::after{content:"";position:absolute;top:-20%;width:40%;height:140%;background:linear-gradient(180deg,rgba(255,240,200,.14),transparent 70%);filter:blur(10px);z-index:0;pointer-events:none}
+.packs::before{left:8%;transform:rotate(18deg)}.packs::after{right:8%;transform:rotate(-18deg)}
+.arena{position:relative;height:560px;display:grid;place-items:center;margin-top:10px;perspective:1200px}
+.rays{position:absolute;left:50%;top:50%;width:1400px;height:1400px;margin:-700px;border-radius:50%;opacity:0;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,rgba(255,207,63,.0) 0deg 6deg,rgba(255,207,63,.22) 6deg 9deg);transition:opacity .4s;animation:spin 30s linear infinite;z-index:0;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%);mask-image:radial-gradient(circle,#000 0,transparent 60%)}
+.arena.won .rays{opacity:1}
+.arena.won.lo .rays{background:repeating-conic-gradient(from 0deg,transparent 0 6deg,rgba(200,215,255,.18) 6deg 9deg)}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:92}
+.flash.go{animation:fl .7s ease-out}
+@keyframes fl{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+.pack{position:relative;z-index:2;width:230px;height:330px;border:0;padding:0;cursor:pointer;border-radius:20px 20px 14px 14px;
+ background:linear-gradient(135deg,#ff3347 0%,#a80f20 38%,#0f1a42 62%,#1c2f86 100%);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 60px rgba(225,25,45,.45),inset 0 0 0 3px rgba(255,255,255,.25);
+ animation:hover 3s ease-in-out infinite;overflow:hidden;transition:transform .5s,opacity .5s}
+.pack::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;animation:sheen 2.6s linear infinite}
+.pack::after{content:"";position:absolute;left:0;right:0;top:34px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 8px,transparent 8px 14px)}
+.pack img{position:absolute;left:50%;top:50%;width:130px;transform:translate(-50%,-56%);filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.pack span{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:italic 900 26px/1 "Barlow Condensed",sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pack small{position:absolute;left:0;right:0;top:10px;text-align:center;font:700 13px/1 "Barlow Condensed",sans-serif;opacity:.9}
+@keyframes hover{50%{transform:translateY(-14px) rotate(-2deg)}}
+@keyframes sheen{from{background-position:150% 0}to{background-position:-100% 0}}
+.pack.shake{animation:shake .9s cubic-bezier(.36,.07,.19,.97) both;box-shadow:0 0 120px 40px rgba(255,207,63,.7),inset 0 0 0 3px #fff}
+@keyframes shake{10%,90%{transform:translate(-2px,0) rotate(-1deg)}20%,80%{transform:translate(4px,-2px) rotate(2deg)}30%,50%,70%{transform:translate(-8px,2px) rotate(-4deg) scale(1.04)}40%,60%{transform:translate(8px,-2px) rotate(4deg) scale(1.06)}}
+.pack.gone{transform:scale(1.8);opacity:0;pointer-events:none}
+.fut{position:absolute;z-index:3;width:260px;height:380px;transform-style:preserve-3d;opacity:0;pointer-events:none}
+.fut.in{opacity:1;pointer-events:auto;animation:reveal 1.3s cubic-bezier(.2,.9,.25,1) both}
+@keyframes reveal{0%{transform:translateY(120px) scale(.3) rotateY(540deg)}60%{transform:translateY(-10px) scale(1.08) rotateY(-12deg)}100%{transform:none}}
+.fut .face{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(12% 0,88% 0,100% 8%,100% 86%,50% 100%,0 86%,0 8%);transform:rotateX(var(--fx,0)) rotateY(var(--fy,0));transition:transform .15s}
+.ff{background:linear-gradient(160deg,#fff4c2 0%,#e8b830 30%,#b88310 55%,#f6d66b 80%,#a8760c 100%);color:#2a1d00}
+.ff.hi{background:linear-gradient(160deg,#ff5a6a 0%,#a80f20 40%,#1c2f86 75%,#0a1230 100%);color:#fff}
+.ff.icon{background:linear-gradient(160deg,#ffffff 0%,#e9edf7 35%,#c9d2ea 60%,#ffffff 100%);color:#0a1230}
+.ff.si{background:linear-gradient(160deg,#f4f6fb 0%,#b8c0d6 35%,#8d96b0 60%,#dfe4f0 100%);color:#0a1230}
+.ff::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.45),transparent 45%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);background-size:100% 100%,250% 100%;animation:sheen 3s linear infinite;mix-blend-mode:overlay;pointer-events:none}
+.ff .rt{position:absolute;left:26px;top:30px;text-align:center;z-index:2}
+.ff .rt b{display:block;font:italic 900 56px/.9 "Barlow Condensed",sans-serif}
+.ff .rt span{display:block;font:800 18px/1.1 "Barlow Condensed",sans-serif;margin-top:4px}
+.ff .rt img{width:34px;margin:8px auto 0}
+.ff .ph{position:absolute;right:6px;top:26px;width:190px;height:205px;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.ff .nm{position:absolute;left:0;right:0;top:232px;text-align:center;font:italic 900 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;border-top:1px solid currentColor;border-bottom:1px solid currentColor;margin:0 26px;padding:6px 0;opacity:.95}
+.ff .sx{position:absolute;left:26px;right:26px;top:286px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px}
+.ff .sx b{display:block;font:italic 900 24px/1 "Barlow Condensed",sans-serif}
+.ff .sx small{font:700 11px/1.1 "Barlow Condensed",sans-serif;display:block;opacity:.85}
+.fb{background:radial-gradient(circle at 50% 40%,#1c2f86,#0a1230);transform:rotateY(180deg)}
+.fb img{position:absolute;left:50%;top:44%;width:150px;transform:translate(-50%,-50%)}
+.rar{position:absolute;z-index:3;top:20px;left:0;right:0;margin:0 auto;width:max-content;font:italic 900 22px/1 "Barlow Condensed",sans-serif;background:var(--gold);color:#1a1300;padding:8px 16px;border-radius:999px;opacity:0;white-space:nowrap}
+.arena.won .rar{animation:pop .6s .9s both}
+.packbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.packbar button{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--red);font:italic 900 22px/1 "Barlow Condensed",sans-serif;cursor:pointer}
+.packbar button.ghost{background:var(--card);border:1px solid var(--line)}
+.coll{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.coll span{width:52px;height:52px;border-radius:50%;overflow:hidden;background:#1c2f86;border:2px solid var(--line);filter:grayscale(1) brightness(.4);transition:.4s}
+.coll span.got{filter:none;border-color:var(--gold);box-shadow:0 0 14px rgba(255,207,63,.5)}
+.coll img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.5);transform-origin:50% 0}
+.collt{text-align:center;color:var(--mut);margin-top:8px;font-size:15px}
+@media(max-width:600px){.arena{height:500px}.fut{margin-top:50px}.rar{top:6px}}
 /* ---- v3 dizainas ---- */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--gold));z-index:30}
@@ -364,10 +426,10 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
 <nav><div class="wrap">
   <a class="brand" href="#pradzia"><img src="img/crest.webp" alt=""><b>Paris Sen Žermanai</b></a>
   <button class="burger" id="burger" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu"><i></i></button>
-  <div class="links" id="menu"><a href="#naujienos">Naujienos</a><a href="#sudetis">Sudėtis</a><a href="#komanda">Komanda</a><a href="#stabas">Štabas</a><a href="#trofejai">Trofėjai</a><a href="#fanai">Fanų zona</a></div>
+  <div class="links" id="menu"><a href="#naujienos">Naujienos</a><a href="#sudetis">Sudėtis</a><a href="#komanda">Komanda</a><a href="#paketas">Paketas</a><a href="#stabas">Štabas</a><a href="#trofejai">Trofėjai</a><a href="#fanai">Fanų zona</a></div>
 </div></nav>
 <div class="ticker" aria-label="Karščiausios naujienos"><div>
-  <span><i>●</i> Pečiulis nežais antradienį</span><span><i>●</i> Bertašius – naujasis kapitonas</span><span><i>●</i> Miltakis – trenerio asistentas</span><span><i>●</i> Rungtynės antradienį 11:45, sporto salė</span><span><i>●</i> Zabitis pasiruošęs keitimui</span><span><i>●</i> Allez PSG!</span>
+  <span><i>●</i> Pečiulis nežais antradienį</span><span><i>●</i> Bertašius – naujasis kapitonas</span><span><i>●</i> Miltakis – trenerio asistentas</span><span><i>●</i> Palubinskis – naujasis media manager</span><span><i>●</i> Atidaryk paketą – kas tau iškris?</span><span><i>●</i> Rungtynės antradienį 11:45, sporto salė</span><span><i>●</i> Zabitis pasiruošęs keitimui</span><span><i>●</i> Allez PSG!</span>
 </div></div>
 </div>
 
@@ -447,10 +509,10 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
       <div class="who"><img src="img/lekstutis.webp" alt=""><small>Ąžuolas Lekstutis</small></div>
     </article>
     <article class="post rv">
-      <span class="tag hot">Breaking news</span>
-      <h3>Pečiulis prisijungė prie klubo</h3>
-      <p>Naujausias ir garsiausias PSG perėjimas. Domantas vilki 7-ąjį numerį.</p>
-      <div class="who"><img src="img/peciulis.webp" alt=""><small>Domantas Pečiulis, #7</small></div>
+      <span class="tag hot">Naujas narys</span>
+      <h3>Palubinskis – naujasis media manager</h3>
+      <p>Bernardas Palubinskis atsakingas už komandos turinį, nuotraukas ir video. Visa, ką matai čia ir Instagram – jo rankų darbas.</p>
+      <div class="who"><img src="img/palubinskis.webp" alt=""><small>Bernardas Palubinskis</small></div>
     </article>
   </div>
 </div></section>
@@ -490,7 +552,8 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
       <div class="box rv">
         <h3>Štabas prie aikštelės</h3>
         <div class="row"><img src="img/lekstutis.webp" alt=""><div><b>Ąžuolas Lekstutis</b><br><small>Vyriausiasis treneris</small></div></div>
-        <div class="row"><img src="img/miltakis.webp" alt=""><div><b>Martynas Miltakis</b><br><small>Trenerio asistentas</small></div><span class="pill st">Naujas</span></div>
+        <div class="row"><img src="img/miltakis.webp" alt=""><div><b>Martynas Miltakis</b><br><small>Trenerio asistentas</small></div></div>
+        <div class="row"><img src="img/palubinskis.webp" alt=""><div><b>Bernardas Palubinskis</b><br><small>Media manager</small></div><span class="pill st">Naujas</span></div>
       </div>
     </div>
   </div>
@@ -509,6 +572,21 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
   <p class="note">Žaidėjų reitingai ir rodikliai – klubo vidinis, pusiau rimtas vertinimas.</p>
 </div></section>
 
+<section class="band packs" id="paketas"><div class="wrap">
+  <div class="rv" style="text-align:center"><span class="kick"><span>Wow zona</span></span><h2 class="hd" style="justify-content:center">Atidaryk <span>paketą</span></h2>
+  <p class="lead" style="margin:10px auto 0">Paspausk paketą – kas tau iškris? Retos kortelės švyti auksu, o legendinė trenerio kortelė iškrenta tik retkarčiais. Surink visą komandą!</p></div>
+  <div class="arena" id="arena">
+    <div class="rays"></div>
+    <span class="rar" id="rar"></span>
+    <button class="pack" id="pack" type="button" aria-label="Atidaryti paketą"><small>PSG LYGA · 2026/27</small><img src="img/crest.webp" alt=""><span>ŽAIDĖJŲ PAKETAS</span></button>
+    <div class="fut" id="fut" aria-live="polite"></div>
+  </div>
+  <div class="packbar"><button type="button" id="again" hidden>Atidaryk dar vieną</button></div>
+  <div class="coll" id="coll"></div>
+  <p class="collt" id="collt"></p>
+</div></section>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
 <section class="band coach cut2" id="stabas"><div class="wrap">
   <div class="pic"><img src="img/lekstutis.webp" alt="Ąžuolas Lekstutis"></div>
   <div class="rv">
@@ -522,10 +600,17 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
       <li>Savirefleksijos genijus</li>
       <li>Ilgalaikės pergalės architektas</li>
     </ul>
+    <div class="staff2">
     <div class="asst">
       <img src="img/miltakis.webp" alt="Martynas Miltakis">
       <div><span class="k">Trenerio asistentas</span><b>Martynas Miltakis</b>
       <p>Iškelia daugiau kilogramų nei jo tėvas, todėl nuo šiol atsakingas už komandos fizinį pasirengimą. Ryža plaukų spalva liko štabe – sėkmės talismanas dabar sėdi prie trenerio.</p></div>
+    </div>
+    <div class="asst">
+      <img src="img/palubinskis.webp" alt="Bernardas Palubinskis">
+      <div><span class="k">Media manager</span><b>Bernardas Palubinskis</b>
+      <p>Atsakingas už komandos turinį ir kuria įtraukiantį vizualinį turinį. Vysto komandos įvaizdį bei komunikaciją ir jungia komandą su mūsų bendruomene. Kaubojaus skrybėlė – pagal nutylėjimą.</p></div>
+    </div>
     </div>
   </div>
 </div></section>
@@ -822,6 +907,40 @@ mv.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)r
     await sheetPost({type:"mvp",vid:store.vid,player:store.mvp});setTimeout(loadSheet,1500)}});
 loadSheet();setInterval(loadSheet,60000);
 
+
+/* ===== paketo atidarymas ===== */
+{
+const POS={bertasius:"PUO",lekavicius:"KRA",ibatulinas:"KRA",paksas:"GYN",zabitis:"ATS",peciulis:"SAU",lekstutis:"TRE"};
+const POOL=P.map(p=>({...p,w:p.ovr>=91?10:18})).concat([{id:"lekstutis",f:"Ąžuolas",l:"Lekstutis",ovr:99,st:[["Taktika",99],["Mintis",99],["Aura",97]],w:6,icon:1}]);
+const pick=()=>{const t=POOL.reduce((n,p)=>n+p.w,0);let r=Math.random()*t;for(const p of POOL){if((r-=p.w)<0)return p}return POOL[0]};
+const pack=$("pack"),fut=$("fut"),arena=$("arena"),again=$("again"),rar=$("rar");
+store.coll=store.coll||[];
+const renderColl=()=>{$("coll").innerHTML=POOL.map(p=>`<span class="${store.coll.includes(p.id)?"got":""}" title="${esc(p.f+" "+p.l)}"><img src="img/${p.id}.webp" alt=""></span>`).join("");
+  const n=POOL.filter(p=>store.coll.includes(p.id)).length;$("collt").textContent=n===POOL.length?"Surinkai visą komandą! Tikras PSG fanas.":`Kolekcija: ${n} / ${POOL.length}`};
+renderColl();
+let busy=false;
+const tier=p=>p.icon?"icon":p.ovr>=91?"hi":p.ovr>=88?"":"si";
+const label=p=>p.icon?"LEGENDA!":p.ovr>=91?"RETA KORTELĖ!":p.ovr>=88?"AUKSINĖ":"SIDABRINĖ";
+const open=()=>{
+  if(busy)return;busy=true;again.hidden=true;arena.classList.remove("won","lo");fut.classList.remove("in");
+  const p=pick();
+  fut.innerHTML=`<div class="face fb"><img src="img/crest.webp" alt=""></div><div class="face ff ${tier(p)}"><div class="rt"><b>${p.ovr}</b><span>${POS[p.id]}</span><img src="img/crest.webp" alt=""></div><img class="ph" src="img/${p.id}.webp" alt=""><div class="nm">${esc(p.l)}</div><div class="sx">${p.st.map(s=>`<div><b>${s[1]}</b><small>${esc(s[0])}</small></div>`).join("")}</div></div>`;
+  fut.setAttribute("aria-label",`${p.f} ${p.l}, reitingas ${p.ovr}`);
+  const show=()=>{pack.classList.add("gone");pack.classList.remove("shake");fut.classList.add("in");
+    rar.textContent=label(p);arena.classList.add("won");if(tier(p)==="si")arena.classList.add("lo");
+    if(!store.coll.includes(p.id)){store.coll.push(p.id);save();renderColl()}
+    const r=arena.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2,p.ovr>=91?260:130);
+    setTimeout(()=>{busy=false;again.hidden=false;again.focus({preventScroll:true})},1300)};
+  if(RM){show();return}
+  pack.classList.add("shake");
+  setTimeout(()=>{const f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");show()},900);
+};
+pack.addEventListener("click",open);
+again.addEventListener("click",()=>{fut.classList.remove("in");arena.classList.remove("won","lo");pack.classList.remove("gone");again.hidden=true;setTimeout(open,350)});
+if(matchMedia("(hover:hover)").matches)fut.addEventListener("pointermove",e=>{const r=fut.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  fut.querySelectorAll(".face.ff").forEach(f=>{f.style.setProperty("--fy",(x-.5)*24+"deg");f.style.setProperty("--fx",(.5-y)*18+"deg");f.style.setProperty("--mx",x*100+"%");f.style.setProperty("--my",y*100+"%")})});
+fut.addEventListener("pointerleave",()=>fut.querySelectorAll(".face.ff").forEach(f=>{f.style.setProperty("--fy","0deg");f.style.setProperty("--fx","0deg")}));
+}
 /* meniu + progresas */
 const bg=$("burger"),menu=$("menu");
 bg.addEventListener("click",()=>{const o=bg.getAttribute("aria-expanded")!=="true";bg.setAttribute("aria-expanded",o);menu.classList.toggle("open",o)});
