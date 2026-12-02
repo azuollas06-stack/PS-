@@ -123,7 +123,8 @@ nav .links a:hover{color:#fff;background:var(--card)}
 .post.big{grid-row:span 2;padding:0;overflow:hidden}
 .post.big .ph{position:relative;background:radial-gradient(80% 90% at 50% 100%,#2a3c8c,var(--bg2));height:300px;overflow:hidden}
 .post.big .ph img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;filter:grayscale(.35)}
-.post.big .ph::after{content:"NEŽAIS";position:absolute;right:-40px;top:34px;transform:rotate(18deg);background:var(--red);font:italic 900 26px/1 "Barlow Condensed",sans-serif;padding:8px 60px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.post.big .ph2 img{filter:none}.post.big .ph2 img:first-child{left:32%}.post.big .ph2 img:last-child{left:68%}
+.post.big .ph::after{content:"GRĮŽO";position:absolute;right:-40px;top:34px;transform:rotate(18deg);background:var(--red);font:italic 900 26px/1 "Barlow Condensed",sans-serif;padding:8px 60px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .post.big .bd{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
 .post.big h3{font-size:clamp(32px,3.6vw,44px)}
 .post .who{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
@@ -304,6 +305,38 @@ nav .links a:hover{color:#fff;background:var(--card)}
 .pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
 
+/* ---- paskutinės rungtynės ---- */
+.last{background:#05091c;padding:26px max(5vw,16px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.last .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center}
+.last .lab{font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--mut);display:block;margin-bottom:6px}
+.last .res{font:italic 900 clamp(26px,3.4vw,40px)/1 "Barlow Condensed",sans-serif}
+.board{display:flex;align-items:center;gap:14px;background:#000;border:2px solid #222b55;border-radius:14px;padding:10px 18px;box-shadow:inset 0 0 30px rgba(225,25,45,.15)}
+.board img{width:44px;height:44px}
+.board .sc{font:italic 900 clamp(48px,7vw,76px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#ffd24a;text-shadow:0 0 18px rgba(255,210,74,.6);letter-spacing:.02em}
+.board .sc i{font-style:normal;color:var(--red);margin:0 8px}
+.board .opp{width:44px;height:44px;border-radius:50%;background:#222b55;display:grid;place-items:center;font:italic 900 20px/1 "Barlow Condensed",sans-serif;color:var(--mut)}
+.last .r{text-align:right}
+.last .mvpw{display:inline-flex;align-items:center;gap:10px;margin-top:4px}
+.last .mvpw span{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#1c2f86;border:2px solid var(--gold)}
+.last .mvpw img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.5);transform-origin:50% 0}
+@media(max-width:760px){.last .wrap{grid-template-columns:1fr;text-align:center}.last .r{text-align:center}.board{justify-content:center}}
+/* nuotaika po paskutinių rungtynių: revanšas / pergalė */
+[data-mood=revansas] .hero::before{content:"REVANŠAS";font-size:clamp(120px,17vw,260px);top:6%;-webkit-text-stroke:2px rgba(255,120,60,.12)}
+[data-mood=revansas] .hero{background:radial-gradient(120% 90% at 75% 30%,#3a1430 0%,#1a0f2e 35%,var(--bg) 65%)}
+[data-mood=revansas] .ticker{background:linear-gradient(90deg,#a80f20,#ff5a1f,#a80f20);background-size:200% 100%;animation:fire 6s linear infinite}
+@keyframes fire{to{background-position:200% 0}}
+[data-mood=revansas] .match{background:linear-gradient(135deg,#ff5a1f,var(--red) 45%,#6a0715)}
+[data-mood=revansas] .stage img{filter:drop-shadow(0 10px 30px rgba(0,0,0,.6)) drop-shadow(-6px 0 22px rgba(255,90,31,.5))}
+[data-mood=revansas] .beam{background:conic-gradient(from 0deg,transparent 0 40deg,rgba(255,150,90,.18) 52deg,rgba(255,150,90,.02) 64deg,transparent 70deg 220deg,rgba(255,150,90,.13) 232deg,rgba(255,150,90,.02) 244deg,transparent 250deg)}
+.moodtag{display:inline-block;margin-left:8px;font:italic 900 15px/1 "Barlow Condensed",sans-serif;background:#000;color:#ffb36b;padding:5px 9px;border-radius:6px;vertical-align:middle}
+[data-mood=pergale] .hero::before{content:"PERGALĖ";-webkit-text-stroke:2px rgba(255,207,63,.14)}
+[data-mood=pergale] .ticker{background:linear-gradient(90deg,#b88310,#ffcf3f,#b88310);color:#1a1300}
+/* slapta kortelė */
+.stage .lamp{pointer-events:auto;cursor:pointer}
+.ff.secret{background:linear-gradient(125deg,#ff5ad1,#7a5cff 25%,#3ad6ff 45%,#b6ff5a 65%,#ffcf3f 82%,#ff5ad1);background-size:300% 300%;animation:holo 4s linear infinite;color:#0a0a1a}
+@keyframes holo{to{background-position:300% 0}}
+.coll span.mys{display:grid;place-items:center;filter:none;background:#0a1230;border-style:dashed;color:var(--mut);font:italic 900 24px/1 "Barlow Condensed",sans-serif}
+.coll span.secret.got{border-color:#ff5ad1;box-shadow:0 0 16px rgba(255,90,209,.6)}
 /* ---- greitis telefone ---- */
 .paused *,.paused::before,.paused::after{animation-play-state:paused!important}
 @media (max-width:760px),(hover:none){
@@ -467,7 +500,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
   <div class="links" id="menu"><a href="#naujienos">Naujienos</a><a href="#sudetis">Sudėtis</a><a href="#komanda">Komanda</a><a href="#paketas">Paketas</a><a href="#stabas">Štabas</a><a href="#trofejai">Trofėjai</a><a href="#fanai">Fanų zona</a></div>
 </div></nav>
 <div class="ticker" aria-label="Karščiausios naujienos"><div>
-  <span><i>●</i> Pečiulis nežais antradienį</span><span><i>●</i> Bertašius – naujasis kapitonas</span><span><i>●</i> Miltakis – trenerio asistentas</span><span><i>●</i> Palubinskis – naujasis media manager</span><span><i>●</i> Atidaryk paketą – kas tau iškris?</span><span><i>●</i> Rungtynės antradienį 11:45, sporto salė</span><span><i>●</i> Zabitis pasiruošęs keitimui</span><span><i>●</i> Allez PSG!</span>
+  <span><i>●</i> Grįžta pilna komanda – Pečiulis ir Modestas vėl rikiuotėje</span><span><i>●</i> Antradienis: PSG 4:5 – revanšas trečiadienį</span><span><i>●</i> Bertašius – naujasis kapitonas</span><span><i>●</i> Miltakis – trenerio asistentas</span><span><i>●</i> Palubinskis – naujasis media manager</span><span><i>●</i> Atidaryk paketą – kas tau iškris?</span><span><i>●</i> Rungtynės trečiadienį, gruodžio 9 d., 11:45, sporto salė</span><span><i>●</i> Zabitis pasiruošęs keitimui</span><span><i>●</i> Allez PSG!</span>
 </div></div>
 </div>
 
@@ -477,8 +510,8 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
     <h1>Paris Sen <em>Žermanai</em></h1>
     <p class="sub">Palangos švyturys PSG lygoje</p>
     <div class="match">
-      <div class="disp" style="font-size:28px">Kitos rungtynės</div>
-      <div class="when"><span>PSG lyga</span><span>Antradienis, gruodžio 1 d.</span><span>11:45</span><span>Sporto salė</span></div>
+      <div class="disp" style="font-size:28px">Kitos rungtynės <span class="moodtag" id="moodtag" hidden>Revanšas</span></div>
+      <div class="when"><span>PSG lyga</span><span>Trečiadienis, gruodžio 9 d.</span><span>11:45</span><span>Sporto salė</span></div>
       <div class="cd" aria-live="off">
         <div><b id="d">0</b><small>dienos</small></div>
         <div><b id="h">00</b><small>valandos</small></div>
@@ -486,7 +519,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
         <div><b id="s">00</b><small>sekundės</small></div>
       </div>
       <div class="act"><p class="state" id="state">Iki starto švilpuko liko visai nedaug.</p><button class="cheer" id="cheer" type="button">Allez PSG!</button></div>
-      <div class="links2"><a href="#fanai">Spėk rezultatą – laimėk bandelę</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Paris%20Sen%20%C5%BDermanai%20%E2%80%93%20PSG%20lyga&amp;dates=20261201T094500Z/20261201T111500Z&amp;location=Sporto%20sal%C4%97&amp;details=Allez%20PSG!" target="_blank" rel="noopener">Įsidėti į kalendorių</a></div>
+      <div class="links2"><a href="#fanai">Spėk rezultatą – laimėk bandelę</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Paris%20Sen%20%C5%BDermanai%20%E2%80%93%20PSG%20lyga&amp;dates=20261209T094500Z/20261209T111500Z&amp;location=Sporto%20sal%C4%97&amp;details=Allez%20PSG!" target="_blank" rel="noopener">Įsidėti į kalendorių</a></div>
     </div>
   </div>
   <div class="stage" aria-hidden="true">
@@ -503,15 +536,21 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
 </header>
 
 <div class="alert"><div class="wrap">
-  <img src="img/peciulis.webp" alt="Domantas Pečiulis">
-  <p><b>Domantas Pečiulis negalės žaisti antradienį</b>Mūsų #7 praleis rytojaus rungtynes sporto salėje 11:45.</p>
+  <img src="img/peciulis.webp" alt="Domantas Pečiulis"><img src="img/bertasius.webp" alt="Modestas Bertašius" style="margin-left:-26px">
+  <p><b>Grįžta pilna komanda!</b>Pečiulis ir Modestas vėl rikiuotėje – trečiadienį žaidžiam visa jėga.</p>
   <a href="#naujienos">Skaityti naujieną</a>
+</div></div>
+
+<div class="last" id="paskutines"><div class="wrap">
+  <div><span class="lab">Paskutinės rungtynės · antradienis, gruodžio 1 d.</span><div class="res">Pralaimėjom, bet kovojom iki galo</div></div>
+  <div class="board" aria-label="Rezultatas: Paris Sen Žermanai 4, varžovai 5"><img src="img/crest.webp" alt=""><div class="sc">4<i>:</i>5</div><span class="opp" aria-hidden="true">?</span></div>
+  <div class="r"><span class="lab">Fanų rungtynių žaidėjas</span><div class="mvpw"><span><img src="img/zabitis.webp" alt=""></span><b>Jonas Zabitis · 58% balsų</b></div></div>
 </div></div>
 
 <div class="numbers"><div class="wrap">
   <div><div><b>6</b><small>žaidėjai sudėtyje</small></div></div>
   <div><div><b>2</b><small>trofėjai spintoje</small></div></div>
-  <div><div><b>1–2–1</b><small>antradienio schema</small></div></div>
+  <div><div><b>4:5</b><small>paskutinės rungtynės – laikas revanšui</small></div></div>
   <div><div><b>1</b><small>tikslas – PSG lygos titulas</small></div></div>
 </div></div>
 
@@ -519,13 +558,13 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
   <div class="rv"><span class="kick"><span>Kas naujo klube</span></span><h2 class="hd">Klubo <span>naujienos</span></h2></div>
   <div class="news">
     <article class="post big rv">
-      <div class="ph"><img src="img/peciulis.webp" alt="Domantas Pečiulis"></div>
+      <div class="ph ph2"><img src="img/peciulis.webp" alt="Domantas Pečiulis"><img src="img/bertasius.webp" alt="Modestas Bertašius"></div>
       <div class="bd">
-        <span class="tag hot">Svarbu · Sudėtis</span>
-        <h3>Domantas Pečiulis negalės žaisti antradienį</h3>
-        <time datetime="2026-11-30">2026 m. lapkričio 30 d.</time>
-        <p>Skaudi žinia prieš pat rungtynes: saugas Domantas Pečiulis (#7) nežais antradienio, gruodžio 1-osios, mače sporto salėje. Startas 11:45.</p>
-        <p>Treneris Ąžuolas Lekstutis sudėtį jau perdėliojo: kapitono raištį nešios Modestas Bertašius puolime, kraštuose – Joris Lekavičius ir Titas Ibatulinas, gale – Dominykas Paksas. Jonas Zabitis lauks savo progos ant suolelio. Domantai, laukiam sugrįžtant!</p>
+        <span class="tag hot">Rezultatas · Sudėtis</span>
+        <h3>4:5 – pralaimėjom, bet grįžta pilna komanda</h3>
+        <time datetime="2026-12-02">2026 m. gruodžio 2 d.</time>
+        <p>Antradienio rungtynės sporto salėje baigėsi skaudžiu 4:5 pralaimėjimu. Komanda kovojo iki paskutinės sekundės, o fanai rungtynių žaidėju išrinko Joną Zabitį.</p>
+        <p>Gera žinia: grįžta pilna komanda! Domantas Pečiulis ir Modestas Bertašius vėl rikiuotėje. Trečiadienį, gruodžio 9 d., žaidžiam visa sudėtimi – laikas revanšui.</p>
       </div>
     </article>
     <article class="post rv">
@@ -557,7 +596,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
 
 <section class="band xi cut" id="sudetis"><div class="wrap">
   <div class="rv"><span class="kick"><span>Antradienio planas</span></span><h2 class="hd">Mūsų <span>sudėtis</span></h2></div>
-  <p class="lead rv">Trenerio Lekstučio planas antradieniui – 1–2–1. Gale Paksas, kraštuose Lekavičius ir Ibatulinas, priekyje kapitonas Bertašius.</p>
+  <p class="lead rv">Trenerio Lekstučio planas trečiadieniui – 1–2–1. Gale Paksas, kraštuose Lekavičius ir Ibatulinas, priekyje kapitonas Bertašius. Ant suolelio – grįžęs Pečiulis ir Zabitis.</p>
   <div class="grid">
     <div class="court" id="court">
       <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
@@ -583,9 +622,9 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
         <p class="lead" style="margin-top:6px">Paksas – paskutinė linija gale. Lekavičius ir Ibatulinas bėgioja kraštais, o kapitonas Bertašius smaigalyje užbaigia atakas.</p>
       </div>
       <div class="box rv">
-        <h3>Suolelis ir nežaidžiantys</h3>
+        <h3>Suolelis</h3>
+        <div class="row"><img src="img/peciulis.webp" alt=""><div><b>Domantas Pečiulis</b><br><small>#7 · Saugas</small></div><span class="pill sub">Grįžo</span></div>
         <div class="row"><img src="img/zabitis.webp" alt=""><div><b>Jonas Zabitis</b><br><small>#5 · Atsarginis</small></div><span class="pill sub">Keitimui</span></div>
-        <div class="row"><img src="img/peciulis.webp" alt=""><div><b>Domantas Pečiulis</b><br><small>#7 · Saugas</small></div><span class="pill">Nežais</span></div>
       </div>
       <div class="box rv">
         <h3>Štabas prie aikštelės</h3>
@@ -604,7 +643,6 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
     <button type="button" data-f="all" aria-pressed="true">Visi</button>
     <button type="button" data-f="start" aria-pressed="false">Startinė sudėtis</button>
     <button type="button" data-f="bench" aria-pressed="false">Suolelis</button>
-    <button type="button" data-f="out" aria-pressed="false">Nežais</button>
   </div>
   <div class="squad" id="squad"></div>
   <p class="note">Žaidėjų reitingai ir rodikliai – klubo vidinis, pusiau rimtas vertinimas.</p>
@@ -612,7 +650,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
 
 <section class="band packs" id="paketas"><div class="wrap">
   <div class="rv" style="text-align:center"><span class="kick"><span>Wow zona</span></span><h2 class="hd" style="justify-content:center">Atidaryk <span>paketą</span></h2>
-  <p class="lead" style="margin:10px auto 0">Kas 5 valandas gauni vieną paketą – kas tau iškris? Retos kortelės švyti auksu, o legendinė trenerio kortelė iškrenta tik retkarčiais. Surink visą komandą!</p></div>
+  <p class="lead" style="margin:10px auto 0">Kas 5 valandas gauni vieną paketą – kas tau iškris? Retos kortelės švyti auksu, legendinė trenerio kortelė iškrenta retai, o viena kortelė yra slapta – jos pakete nerasi. Užuomina: ieškok šviesos.</p></div>
   <div class="arena" id="arena">
     <div class="rays"></div>
     <span class="rar" id="rar"></span>
@@ -671,7 +709,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
 
 <section class="band fans cut" id="fanai"><div class="wrap">
   <div class="rv"><span class="kick"><span>Spėk ir laimėk</span></span><h2 class="hd">Fanų <span>zona</span></h2></div>
-  <p class="lead rv">Atspėk tikslų antradienio rezultatą ir laimėk bandelę. Ir balsuok už rungtynių žaidėją – rezultatai matosi gyvai.</p>
+  <p class="lead rv">Atspėk tikslų trečiadienio rezultatą ir laimėk bandelę. Ir balsuok už rungtynių žaidėją – rezultatai matosi gyvai.</p>
   <div class="fz">
     <div class="box rv pred">
       <div class="prize"><span class="bun" aria-hidden="true"></span><div><b>Atspėk – gauk bandelę!</b><small>Atspėjus tikslų rezultatą, laukia bandelė</small></div></div>
@@ -695,7 +733,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
     </div>
     <div class="box rv">
       <h3>Rungtynių žaidėjas</h3>
-      <p class="lead" style="margin:0">Kas antradienį bus geriausias aikštelėje?</p>
+      <p class="lead" style="margin:0">Kas trečiadienį bus geriausias aikštelėje?</p>
       <div class="mvp" id="mvp"></div>
       <p class="saved" id="mvpMsg"></p>
       <div class="tally" id="tally" aria-live="polite"></div>
@@ -748,10 +786,10 @@ const P=[
   st:[["Fizinė galia",92],["Atšokimas",88],["Pasiruošimas",99]],
   bio:"Ūgis 1,50 m, bet pro jį nepraeina niekas. Antradienį sėdi ant suolelio ir laukia savo minutės – kai treneris parodys keitimą, Jonas išbėgs su ištiestu delnu ir siena gynyboje.",
   tr:["Ūgis: 1,50 m","Įkritimo gylis: 2 metrų duobė","Pozicija: paskutinė atrama","Specialybė: siena gynyboje","Stiprybė: fizinė galia"]},
- {id:"peciulis",f:"Domantas",l:"Pečiulis",no:7,g:"out",pos:"Saugas",ovr:88,
+ {id:"peciulis",f:"Domantas",l:"Pečiulis",no:7,g:"bench",back:1,pos:"Saugas",ovr:88,
   st:[["Perdavimai",90],["Technika",89],["Charizma",94]],
-  bio:"Naujausias klubo pirkinys, paskelbtas su „Breaking news“ antrašte. Vidurio linijos dirigentas su klasikiniais PSG marškinėliais ir 7-uoju numeriu. Antradienį jo komandai labai trūks.",
-  tr:["Naujausias klubo perėjimas","Vidurio linijos dirigentas","Numeris 7","Antradienį nežais"]}
+  bio:"Naujausias klubo pirkinys, paskelbtas su „Breaking news“ antrašte. Vidurio linijos dirigentas su klasikiniais PSG marškinėliais ir 7-uoju numeriu. Praleido antradienio mačą, bet dabar grįžta ir yra pasiruošęs revanšui.",
+  tr:["Naujausias klubo perėjimas","Vidurio linijos dirigentas","Numeris 7","Grįžo į rikiuotę"]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
@@ -766,7 +804,7 @@ const intro=$("intro");const hide=()=>intro.classList.add("done");intro.addEvent
 const sq=$("squad");
 const card=p=>`<article class="pl rv${p.c?" capt":""}" data-g="${p.g}">
  <div class="top" data-no="${p.no}"><div class="ovr">${p.ovr}<small>#${p.no}</small></div>${p.c?'<span class="armband">C</span>':""}
-  <img src="img/${p.id}.webp" alt="${esc(p.f+" "+p.l)}" loading="lazy">${p.g==="out"?'<div class="flag">Nežais antradienį</div>':p.g==="bench"?'<div class="flag sub">Keitimui</div>':""}</div>
+  <img src="img/${p.id}.webp" alt="${esc(p.f+" "+p.l)}" loading="lazy">${p.g==="out"?'<div class="flag">Nežais</div>':p.back?'<div class="flag sub">Grįžo!</div>':p.g==="bench"?'<div class="flag sub">Keitimui</div>':""}</div>
  <div class="bd"><span class="pos">${esc(p.pos)}</span>
   <h3><span>${esc(p.f)}</span>${esc(p.l)}</h3><p>${esc(p.bio)}</p>
   <ul>${p.tr.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
@@ -813,7 +851,7 @@ $("cheer").addEventListener("click",e=>cheer(e.currentTarget));
 $("crestBtn").addEventListener("click",e=>cheer(e.currentTarget));
 
 /* countdown */
-const KICK=new Date("2026-12-01T11:45:00+02:00").getTime(),END=KICK+90*60*1000;let fired=false;
+const KICK=new Date("2026-12-09T11:45:00+02:00").getTime(),END=KICK+90*60*1000;let fired=false;
 const setD=(id,v)=>{const el=$(id);if(el.textContent!==String(v)){el.textContent=v;if(!RM){el.classList.remove("flip");void el.offsetWidth;el.classList.add("flip")}}};
 const tick=()=>{
   const now=Date.now(),t=Math.max(0,KICK-now);
@@ -824,6 +862,7 @@ const tick=()=>{
 tick();setInterval(tick,1000);
 
 /* predictor */
+const MATCH_ID="2026-12-09";if(store.scoreMatch!==MATCH_ID){delete store.score;store.sent="";store.mvp=null;store.scoreMatch=MATCH_ID;save()}
 const sc=store.score||{a:0,b:0};
 const showSc=()=>{$("sa").textContent=sc.a;$("sb").textContent=sc.b};showSc();
 document.querySelectorAll(".step button").forEach(b=>b.addEventListener("click",()=>{sc[b.dataset.t]=Math.max(0,Math.min(20,sc[b.dataset.t]+ +b.dataset.v));showSc()}));
@@ -950,17 +989,20 @@ loadSheet();setInterval(loadSheet,60000);
 
 /* ===== paketo atidarymas ===== */
 {
-const POS={bertasius:"PUO",lekavicius:"KRA",ibatulinas:"KRA",paksas:"GYN",zabitis:"ATS",peciulis:"SAU",lekstutis:"TRE"};
+const POS={bertasius:"PUO",lekavicius:"KRA",ibatulinas:"KRA",paksas:"GYN",zabitis:"ATS",peciulis:"SAU",lekstutis:"TRE",palubinskis:"MED"};
+const SECRET={id:"palubinskis",f:"Bernardas",l:"Palubinskis",ovr:99,st:[["Kadrai",99],["Montažas",98],["Skrybėlė",100]],secret:1};
 const POOL=P.map(p=>({...p,w:p.ovr>=91?10:18})).concat([{id:"lekstutis",f:"Ąžuolas",l:"Lekstutis",ovr:99,st:[["Taktika",99],["Mintis",99],["Aura",97]],w:6,icon:1}]);
 const pick=()=>{const t=POOL.reduce((n,p)=>n+p.w,0);let r=Math.random()*t;for(const p of POOL){if((r-=p.w)<0)return p}return POOL[0]};
 const pack=$("pack"),fut=$("fut"),arena=$("arena"),again=$("again"),rar=$("rar");
 store.coll=store.coll||[];
-const renderColl=()=>{$("coll").innerHTML=POOL.map(p=>`<span class="${store.coll.includes(p.id)?"got":""}" title="${esc(p.f+" "+p.l)}"><img src="img/${p.id}.webp" alt=""></span>`).join("");
-  const n=POOL.filter(p=>store.coll.includes(p.id)).length;$("collt").textContent=n===POOL.length?"Surinkai visą komandą! Tikras PSG fanas.":`Kolekcija: ${n} / ${POOL.length}`};
+const ALL=POOL.concat([SECRET]);
+const renderColl=()=>{$("coll").innerHTML=POOL.map(p=>`<span class="${store.coll.includes(p.id)?"got":""}" title="${esc(p.f+" "+p.l)}"><img src="img/${p.id}.webp" alt=""></span>`).join("")+
+  (store.coll.includes(SECRET.id)?`<span class="secret got" title="Slapta kortelė"><img src="img/${SECRET.id}.webp" alt=""></span>`:`<span class="mys" title="Slapta kortelė">?</span>`);
+  const n=ALL.filter(p=>store.coll.includes(p.id)).length;$("collt").textContent=n===ALL.length?"Surinkai visas korteles, net slaptąją! Tikras PSG fanas.":`Kolekcija: ${n} / ${ALL.length}${store.coll.includes(SECRET.id)?"":" · viena kortelė slapta – ieškok šviesos"}`};
 renderColl();
 let busy=false;
-const tier=p=>p.icon?"icon":p.ovr>=91?"hi":p.ovr>=88?"":"si";
-const label=p=>p.icon?"LEGENDA!":p.ovr>=91?"RETA KORTELĖ!":p.ovr>=88?"AUKSINĖ":"SIDABRINĖ";
+const tier=p=>p.secret?"secret":p.icon?"icon":p.ovr>=91?"hi":p.ovr>=88?"":"si";
+const label=p=>p.secret?"SLAPTA KORTELĖ!":p.icon?"LEGENDA!":p.ovr>=91?"RETA KORTELĖ!":p.ovr>=88?"AUKSINĖ":"SIDABRINĖ";
 const GAP=5*36e5; // 1 paketas kas 5 valandas
 const wait=()=>Math.max(0,(store.packAt||0)+GAP-Date.now());
 const left=()=>wait()>0?0:1;
@@ -969,26 +1011,34 @@ const showLeft=()=>{const t=wait();
   else{const h=Math.floor(t/36e5),mi=Math.floor(t/6e4)%60,se=Math.floor(t/1e3)%60;
     $("left").textContent=`Kitas paketas po ${h} val. ${String(mi).padStart(2,"0")} min. ${String(se).padStart(2,"0")} s.`;if(!busy)pack.disabled=true;again.hidden=true}};
 showLeft();setInterval(showLeft,1000);
-const open=()=>{
-  if(busy)return;if(left()<=0){showLeft();return}busy=true;store.packAt=Date.now();save();again.hidden=true;arena.classList.remove("won","lo");fut.classList.remove("in");
-  const p=pick();
+const open=forced=>{
+  if(busy)return;if(!forced&&left()<=0){showLeft();return}busy=true;if(!forced){store.packAt=Date.now();save()}again.hidden=true;arena.classList.remove("won","lo");fut.classList.remove("in");pack.classList.remove("gone");
+  const p=forced||pick();
   fut.innerHTML=`<div class="face fback"><img src="img/crest.webp" alt=""></div><div class="face ff ${tier(p)}"><div class="rt"><b>${p.ovr}</b><span>${POS[p.id]}</span><img src="img/crest.webp" alt=""></div><img class="ph" src="img/${p.id}.webp" alt=""><div class="nm">${esc(p.l)}</div><div class="sx">${p.st.map(s=>`<div><b>${s[1]}</b><small>${esc(s[0])}</small></div>`).join("")}</div></div>`;
   fut.setAttribute("aria-label",`${p.f} ${p.l}, reitingas ${p.ovr}`);
   const show=()=>{pack.classList.add("gone");pack.classList.remove("shake");fut.classList.add("in");
     rar.textContent=label(p);arena.classList.add("won");if(tier(p)==="si")arena.classList.add("lo");
     if(!store.coll.includes(p.id)){store.coll.push(p.id);save();renderColl()}
-    const r=arena.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2,p.ovr>=91?260:130);
+    const r=arena.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2,p.ovr>=91?260:130);if(p.secret)setTimeout(()=>boom(r.left+r.width/2,r.top+r.height/3,200),500);
     setTimeout(()=>{busy=false;showLeft();if(left()>0){again.hidden=false;again.focus({preventScroll:true})}},1300)};
   if(RM){show();return}
   pack.classList.add("shake");
   setTimeout(()=>{const f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");show()},900);
 };
-pack.addEventListener("click",open);
-again.addEventListener("click",()=>{if(left()<=0){showLeft();return}fut.classList.remove("in");arena.classList.remove("won","lo");pack.classList.remove("gone");again.hidden=true;setTimeout(open,350)});
+pack.addEventListener("click",()=>open());
+/* slapta kortelė: 5 kartus paspausk švyturio lemputę */
+{let taps=0,tt=0;const lamp=document.querySelector(".stage .lamp");
+lamp.setAttribute("aria-hidden","true");
+lamp.addEventListener("click",()=>{clearTimeout(tt);taps++;lamp.style.boxShadow=`0 0 ${40+taps*14}px ${18+taps*6}px rgba(255,236,180,.8)`;tt=setTimeout(()=>{taps=0;lamp.style.boxShadow=""},2500);
+  if(taps>=5){taps=0;lamp.style.boxShadow="";$("paketas").scrollIntoView({behavior:RM?"auto":"smooth"});setTimeout(()=>{busy=false;open(SECRET)},RM?50:900)}});}
+again.addEventListener("click",()=>{if(left()<=0){showLeft();return}fut.classList.remove("in");arena.classList.remove("won","lo");pack.classList.remove("gone");again.hidden=true;setTimeout(()=>open(),350)});
 if(matchMedia("(hover:hover)").matches)fut.addEventListener("pointermove",e=>{const r=fut.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   fut.querySelectorAll(".face.ff").forEach(f=>{f.style.setProperty("--fy",(x-.5)*24+"deg");f.style.setProperty("--fx",(.5-y)*18+"deg");f.style.setProperty("--mx",x*100+"%");f.style.setProperty("--my",y*100+"%")})});
 fut.addEventListener("pointerleave",()=>fut.querySelectorAll(".face.ff").forEach(f=>{f.style.setProperty("--fy","0deg");f.style.setProperty("--fx","0deg")}));
 }
+/* nuotaika pagal paskutines rungtynes – keičiasi po kiekvieno mačo */
+{const LAST={us:4,them:5};const mood=LAST.us<LAST.them?"revansas":LAST.us>LAST.them?"pergale":"lygiosios";
+document.documentElement.dataset.mood=mood;const mt=$("moodtag");if(mood==="revansas"&&Date.now()<KICK){mt.hidden=false}}
 /* animacijos sustoja, kai nematomos */
 {const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("paused",!e.isIntersecting)),{rootMargin:"100px"});
 document.querySelectorAll(".hero,.packs,.ticker,.trofejai,#trofejai").forEach(el=>po.observe(el));}

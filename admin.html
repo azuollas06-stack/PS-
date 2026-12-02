@@ -22,6 +22,7 @@ button,input{font:inherit;color:inherit}
 button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--red);font:700 17px/1 "Barlow Condensed",sans-serif;cursor:pointer}
 button.ghost{background:var(--card);border:1px solid var(--line)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+select{background:#070d26;border:2px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;font:600 17px Barlow,sans-serif;color:#fff}
 input{background:#070d26;border:2px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;font-size:17px}
 .login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
 .login h2{font-size:32px}
@@ -70,6 +71,7 @@ td button{min-height:36px;padding:0 10px;font-size:15px;background:transparent;b
 </form>
 
 <main id="app" hidden>
+  <div class="row" style="margin-bottom:16px"><label for="match" class="note" style="font-size:16px">Rungtynės</label><select id="match"></select></div>
   <div class="cards">
     <div class="card"><small>Spėjimų</small><b class="big" id="cN">0</b></div>
     <div class="card gold"><small>Bandelių laimėtojų</small><b class="big" id="cW">–</b></div>
@@ -109,12 +111,13 @@ td button{min-height:36px;padding:0 10px;font-size:15px;background:transparent;b
 <script>
 {
 const $=id=>document.getElementById(id);
-const NAMES={bertasius:"Bertašius",lekavicius:"Lekavičius",ibatulinas:"Ibatulinas",paksas:"Paksas",zabitis:"Zabitis"};
+const NAMES={bertasius:"Bertašius",lekavicius:"Lekavičius",ibatulinas:"Ibatulinas",paksas:"Paksas",zabitis:"Zabitis",peciulis:"Pečiulis"};
+let M="";
 let KEY="";try{KEY=sessionStorage.getItem("psgKey")||""}catch(e){}
 let data=null;
 
 const api=async(body)=>{
-  const r=await fetch("/api/admin",{method:body?"POST":"GET",headers:{"x-admin-key":KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store"});
+  const r=await fetch("/api/admin"+(M?"?m="+encodeURIComponent(M):""),{method:body?"POST":"GET",headers:{"x-admin-key":KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store"});
   const j=await r.json().catch(()=>({ok:false}));
   if(r.status===401)throw new Error("auth");
   if(!j.ok)throw new Error(j.error||"klaida");
@@ -124,6 +127,8 @@ const fmt=t=>t?new Date(t).toLocaleString("lt-LT",{month:"2-digit",day:"2-digit"
 const isWin=p=>data.result&&p.a===data.result.a&&p.b===data.result.b;
 
 function render(){
+  const sel=$("match");if(data.matches&&sel.options.length!==data.matches.length){sel.innerHTML="";data.matches.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.label;sel.append(o)})}
+  if(data.match)sel.value=data.match;
   const q=$("q").value.trim().toLowerCase().replace(/^@/,"");
   const list=data.preds.filter(p=>!q||p.ig.includes(q));
   const wins=data.preds.filter(isWin);
@@ -163,13 +168,14 @@ async function load(){
 $("login").addEventListener("submit",e=>{e.preventDefault();KEY=$("pw").value;try{sessionStorage.setItem("psgKey",KEY)}catch(x){}load()});
 $("out").addEventListener("click",()=>{KEY="";try{sessionStorage.removeItem("psgKey")}catch(x){}location.reload()});
 $("q").addEventListener("input",()=>data&&render());
+$("match").addEventListener("change",e=>{M=e.target.value;$("ra").value="";$("rb").value="";$("resNote").textContent="Įrašius rezultatą, atspėjusieji bus pažymėti.";load()});
 $("ref").addEventListener("click",load);
 $("saveRes").addEventListener("click",async()=>{const a=parseInt($("ra").value,10),b=parseInt($("rb").value,10);if(!(a>=0&&b>=0)){$("resNote").textContent="Įrašyk abu skaičius.";return}try{data=await api({action:"result",a,b});render()}catch(e){$("resNote").textContent="Nepavyko išsaugoti."}});
 $("clrRes").addEventListener("click",async()=>{try{data=await api({action:"clearResult"});$("ra").value="";$("rb").value="";$("resNote").textContent="Rezultatas išvalytas.";render()}catch(e){}});
 $("copyW").addEventListener("click",async e=>{const w=data.preds.filter(isWin).map(p=>"@"+p.ig);const t=!data.result?"Rezultatas dar neįrašytas":w.length?"Bandelę laimėjo: "+w.join(", "):"Niekas neatspėjo";try{await navigator.clipboard.writeText(t);e.currentTarget.textContent="Nukopijuota ✓"}catch(x){$("resNote").textContent=t}});
 $("csv").addEventListener("click",()=>{const rows=[["Instagram","PSG","Varzovai","Laikas","Bandele"]].concat(data.preds.map(p=>["@"+p.ig,p.a,p.b,fmt(p.at),isWin(p)?"TAIP":""]));
   const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="psg-spejimai.csv";a.click()});
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="psg-spejimai-"+(data.match||"")+".csv";a.click()});
 if(KEY)load();
 setInterval(()=>{if(KEY&&!document.hidden)load()},20000);
 }
