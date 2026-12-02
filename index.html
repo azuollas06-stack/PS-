@@ -90,7 +90,7 @@ nav .links a:hover{color:#fff;background:var(--card)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .lamp{position:absolute;left:50%;top:6%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff6d6;box-shadow:0 0 40px 18px rgba(255,236,180,.5);z-index:1;animation:blink 3s infinite}
 @keyframes blink{50%{box-shadow:0 0 60px 28px rgba(255,236,180,.7)}}
-.stage img{position:absolute;bottom:0;height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));animation:rise 1s cubic-bezier(.2,.9,.3,1) both}
+.stage img{position:absolute;bottom:0;height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));animation:rise 1s cubic-bezier(.2,.9,.3,1) backwards}
 .stage .p1{left:50%;width:48%;z-index:4;animation-delay:1.5s;--x:-50%}
 .stage .p2{left:4%;width:40%;z-index:3;bottom:-2%;animation-delay:1.7s}
 .stage .p3{right:2%;width:40%;z-index:3;bottom:-2%;animation-delay:1.85s}
@@ -305,6 +305,41 @@ nav .links a:hover{color:#fff;background:var(--card)}
 .pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
 
+/* ---- bėganti juosta ---- */
+.marq{overflow:hidden;white-space:nowrap;padding:18px 0;background:#05091c;border-block:1px solid var(--line);transform:skewY(-2deg);margin:-10px 0}
+.marq div{display:inline-block;animation:tick 40s linear infinite;font:italic 900 clamp(44px,7vw,96px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.marq span{margin:0 28px;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35)}
+.marq span:nth-child(3n+1){color:var(--red);-webkit-text-stroke:0}
+.marq.rev div{animation-direction:reverse}
+[data-mood=revansas] .marq span:nth-child(3n+1){color:#ff6a2b}
+/* ---- žaidėjo profilis ---- */
+.pl,.tok{cursor:pointer}
+.pl .more{align-self:flex-start;margin-top:4px;font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--red);background:none;border:0;padding:8px 0;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(3,6,20,.82);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:linear-gradient(140deg,#16235a,#0a1230 60%);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 100px rgba(0,0,0,.6);transform:translateY(30px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.modal.open .mbox{transform:none}
+.mpic{position:relative;min-height:440px;background:radial-gradient(90% 80% at 50% 100%,#2b3f95,#0f1a42 70%);overflow:hidden}
+.mpic::before{content:attr(data-no);position:absolute;left:14px;top:-10px;font:italic 900 220px/1 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.07)}
+.mpic img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:none}
+.minfo{padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px}
+.minfo .pos{font:700 16px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.minfo h3{font:italic 900 clamp(40px,5vw,60px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0}
+.minfo h3 span{display:block;font-size:.5em;color:var(--mut)}
+.mtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ovrb{display:flex;align-items:baseline;gap:6px;background:var(--gold);color:#1a1300;border-radius:10px;padding:6px 12px;font:italic 900 34px/1 "Barlow Condensed",sans-serif}
+.ovrb small{font-size:14px;font-style:normal}
+.minfo p{margin:0;color:#d3d9ef}
+.minfo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.minfo li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.mclose{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(10,18,48,.8);font-size:22px;cursor:pointer;color:#fff}
+.mnav{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.mnav button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 17px/1 "Barlow Condensed",sans-serif;cursor:pointer;color:#fff}
+.mnav button:hover{border-color:var(--red)}
+@media(max-width:760px){.mbox{grid-template-columns:1fr}.mpic{min-height:300px}.minfo{padding:20px}}
+/* ---- 3D gylis ---- */
+.stage .p1,.stage .p2,.stage .p3,.tower,.hero::before{transition:translate .25s ease-out}
 /* ---- paskutinės rungtynės ---- */
 .last{background:#05091c;padding:26px max(5vw,16px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .last .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center}
@@ -636,6 +671,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
   </div>
 </div></section>
 
+<div class="marq" aria-hidden="true"><div><span>Allez PSG</span><span>Palanga</span><span>Paris Sen Žermanai</span><span>Allez PSG</span><span>Palanga</span><span>Paris Sen Žermanai</span><span>Allez PSG</span><span>Palanga</span><span>Paris Sen Žermanai</span></div></div>
 <section class="band" id="komanda"><div class="wrap">
   <div class="rv"><span class="kick"><span>Žaidėjai</span></span><h2 class="hd">Mūsų <span>komanda</span></h2></div>
   <p class="lead rv">Šeši žaidėjai, vienas tikslas – PSG lygos titulas į Palangą. Užvesk pelę ant kortelės.</p>
@@ -663,6 +699,21 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
   <p class="collt" id="collt"></p>
 </div></section>
 <div class="flash" id="flash" aria-hidden="true"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mname" hidden>
+  <div class="mbox">
+    <button class="mclose" id="mclose" type="button" aria-label="Uždaryti">×</button>
+    <div class="mpic" id="mpic"><img id="mimg" src="" alt=""></div>
+    <div class="minfo">
+      <span class="pos" id="mpos"></span>
+      <h3 id="mname"></h3>
+      <div class="mtop"><span class="ovrb"><span id="movr"></span><small>reitingas</small></span><span class="pill st" id="mstat"></span></div>
+      <p id="mbio"></p>
+      <ul id="mtr"></ul>
+      <div class="bars" id="mbars"></div>
+      <div class="mnav"><button type="button" id="mprev">← Ankstesnis</button><button type="button" id="mnext">Kitas →</button></div>
+    </div>
+  </div>
+</div>
 
 <section class="band coach cut2" id="stabas"><div class="wrap">
   <div class="pic"><img src="img/lekstutis.webp" alt="Ąžuolas Lekstutis"></div>
@@ -692,6 +743,7 @@ footer .cnt{margin-left:auto;font:italic 800 18px/1 "Barlow Condensed",sans-seri
   </div>
 </div></section>
 
+<div class="marq rev" aria-hidden="true"><div><span>Revanšas</span><span>Trečiadienis 11:45</span><span>Sporto salė</span><span>Revanšas</span><span>Trečiadienis 11:45</span><span>Sporto salė</span><span>Revanšas</span><span>Trečiadienis 11:45</span><span>Sporto salė</span></div></div>
 <section class="band" id="trofejai"><div class="wrap">
   <div class="rv"><span class="kick"><span>Garbės lenta</span></span><h2 class="hd">Trofėjų <span>spinta</span></h2></div>
   <p class="lead rv">Kas jau laimėta ir ko dar siekiame.</p>
@@ -802,11 +854,11 @@ const intro=$("intro");const hide=()=>intro.classList.add("done");intro.addEvent
 
 /* squad */
 const sq=$("squad");
-const card=p=>`<article class="pl rv${p.c?" capt":""}" data-g="${p.g}">
+const card=p=>`<article class="pl rv${p.c?" capt":""}" data-g="${p.g}" data-id="${p.id}">
  <div class="top" data-no="${p.no}"><div class="ovr">${p.ovr}<small>#${p.no}</small></div>${p.c?'<span class="armband">C</span>':""}
   <img src="img/${p.id}.webp" alt="${esc(p.f+" "+p.l)}" loading="lazy">${p.g==="out"?'<div class="flag">Nežais</div>':p.back?'<div class="flag sub">Grįžo!</div>':p.g==="bench"?'<div class="flag sub">Keitimui</div>':""}</div>
  <div class="bd"><span class="pos">${esc(p.pos)}</span>
-  <h3><span>${esc(p.f)}</span>${esc(p.l)}</h3><p>${esc(p.bio)}</p>
+  <h3><span>${esc(p.f)}</span>${esc(p.l)}</h3><p>${esc(p.bio)}</p><button class="more" type="button" data-open="${p.id}">Visas profilis →</button>
   <ul>${p.tr.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
   <div class="bars">${p.st.map(s=>`<div class="bar"><span>${esc(s[0])}</span><span class="tr"><i data-w="${s[1]}"></i></span><b>${s[1]}</b></div>`).join("")}</div></div></article>`;
 sq.innerHTML=P.map(card).join("");
@@ -823,7 +875,7 @@ if(!RM&&matchMedia("(hover:hover)").matches)sq.querySelectorAll(".pl").forEach(c
 
 /* court */
 const court=$("court");
-court.insertAdjacentHTML("beforeend",P.filter(p=>p.xy).map((p,i)=>`<div class="tok${p.c?" cap":""}" style="--x:${p.xy[0]}%;--y:${p.xy[1]}%;--d:${.15*i+.2}s">
+court.insertAdjacentHTML("beforeend",P.filter(p=>p.xy).map((p,i)=>`<div class="tok${p.c?" cap":""}" data-id="${p.id}" role="button" tabindex="0" aria-label="${esc(p.f+" "+p.l)} – profilis" style="--x:${p.xy[0]}%;--y:${p.xy[1]}%;--d:${.15*i+.2}s">
   <div class="face"><img src="img/${p.id}.webp" alt=""></div><span class="no">${p.no}</span>
   <span class="nm">${p.c?'<span class="c">(C)</span> ':""}${esc(p.l)}</span><span class="rl">${esc(p.rl)}</span></div>`).join(""));
 
@@ -1039,9 +1091,40 @@ fut.addEventListener("pointerleave",()=>fut.querySelectorAll(".face.ff").forEach
 /* nuotaika pagal paskutines rungtynes – keičiasi po kiekvieno mačo */
 {const LAST={us:4,them:5};const mood=LAST.us<LAST.them?"revansas":LAST.us>LAST.them?"pergale":"lygiosios";
 document.documentElement.dataset.mood=mood;const mt=$("moodtag");if(mood==="revansas"&&Date.now()<KICK){mt.hidden=false}}
+/* žaidėjo profilis */
+{
+const md=$("modal");let idx=0,lastF=null;
+const fill=()=>{const p=P[idx];$("mimg").src=`img/${p.id}.webp`;$("mimg").alt=p.f+" "+p.l;$("mpic").dataset.no=p.no;
+  $("mpos").textContent=p.pos;$("mname").innerHTML="";const sp=document.createElement("span");sp.textContent=p.f;$("mname").append(sp,document.createTextNode(p.l));
+  $("movr").textContent=p.ovr;$("mstat").textContent=p.back?"Grįžo į rikiuotę":p.g==="start"?"Startinė sudėtis":p.g==="bench"?"Suolelis":"Nežais";
+  $("mbio").textContent=p.bio;$("mtr").innerHTML=p.tr.map(t=>`<li>${esc(t)}</li>`).join("");
+  $("mbars").innerHTML=p.st.map(s=>`<div class="bar"><span>${esc(s[0])}</span><span class="tr"><i data-w="${s[1]}"></i></span><b>${s[1]}</b></div>`).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("mbars").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%")))};
+const openM=id=>{idx=Math.max(0,P.findIndex(p=>p.id===id));lastF=document.activeElement;fill();md.hidden=false;requestAnimationFrame(()=>md.classList.add("open"));document.body.style.overflow="hidden";$("mclose").focus()};
+const closeM=()=>{md.classList.remove("open");document.body.style.overflow="";setTimeout(()=>{md.hidden=true},300);if(lastF)lastF.focus({preventScroll:true})};
+const step=d=>{idx=(idx+d+P.length)%P.length;fill()};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-open],.pl,.tok");if(!t||md.contains(t))return;const id=t.dataset.open||t.dataset.id;if(id&&P.some(p=>p.id===id))openM(id)});
+court.addEventListener("keydown",e=>{const t=e.target.closest(".tok");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openM(t.dataset.id)}});
+$("mclose").addEventListener("click",closeM);$("mprev").addEventListener("click",()=>step(-1));$("mnext").addEventListener("click",()=>step(1));
+md.addEventListener("click",e=>{if(e.target===md)closeM()});
+addEventListener("keydown",e=>{if(md.hidden)return;if(e.key==="Escape")closeM();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+let tx=0;md.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+md.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)step(dx<0?1:-1)},{passive:true});
+}
+/* 3D gylis herojuje (tik su pele) */
+if(!RM&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const hero=document.querySelector(".hero"),L=[[".stage .p1",18],[".stage .p2",10],[".stage .p3",10],[".tower",4]].map(([q,k])=>[document.querySelector(q),k]);
+  let raf=0;hero.addEventListener("pointermove",e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    L.forEach(([el,k])=>{if(el)el.style.translate=`${-x*k}px ${-y*k*.6}px`})})});
+  hero.addEventListener("pointerleave",()=>L.forEach(([el])=>{if(el)el.style.translate=""}));
+}
+/* skaičiai suskaičiuoja */
+{const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const b=e.target,txt=b.textContent;
+  if(!/^\d+$/.test(txt)||RM)return;const n=+txt,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};b.textContent="0";requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll(".numbers b").forEach(b=>nio.observe(b));}
 /* animacijos sustoja, kai nematomos */
 {const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("paused",!e.isIntersecting)),{rootMargin:"100px"});
-document.querySelectorAll(".hero,.packs,.ticker,.trofejai,#trofejai").forEach(el=>po.observe(el));}
+document.querySelectorAll(".hero,.packs,.ticker,#trofejai,.marq").forEach(el=>po.observe(el));}
 
 /* muzika: THIZZY52 per YouTube */
 {
